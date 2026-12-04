@@ -1,0 +1,16 @@
+classpath:C:\Users\Islem\.m2\repository\com\sun\xml\ws\jaxws-rt\4.0.2\jaxws-rt-4.0.2.jar	2709186:1794512459410
+classpath:C:\Users\Islem\.m2\repository\com\sun\xml\bind\jaxb-impl\4.0.4\jaxb-impl-4.0.4.jar	923208:1794512459926
+classpath:C:\Users\Islem\.m2\repository\com\sun\xml\bind\jaxb-core\4.0.4\jaxb-core-4.0.4.jar	235412:1794512459703
+classpath:C:\Users\Islem\.m2\repository\org\glassfish\ha\ha-api\3.1.13\ha-api-3.1.13.jar	50337:1794512459635
+classpath:C:\Users\Islem\.m2\repository\org\glassfish\external\management-api\3.2.3\management-api-3.2.3.jar	48189:1794512460654
+classpath:C:\Users\Islem\.m2\repository\org\glassfish\gmbal\gmbal-api-only\4.0.3\gmbal-api-only-4.0.3.jar	28597:1794512459906
+classpath:C:\Users\Islem\.m2\repository\org\jvnet\staxex\stax-ex\2.1.0\stax-ex-2.1.0.jar	38872:1794512460100
+classpath:C:\Users\Islem\.m2\repository\com\sun\xml\stream\buffer\streambuffer\2.1.0\streambuffer-2.1.0.jar	74832:1794512460384
+classpath:C:\Users\Islem\.m2\repository\org\jvnet\mimepull\mimepull\1.10.0\mimepull-1.10.0.jar	65576:1794512460044
+classpath:C:\Users\Islem\.m2\repository\com\sun\xml\fastinfoset\FastInfoset\2.1.0\FastInfoset-2.1.0.jar	316318:1794512460321
+classpath:C:\Users\Islem\.m2\repository\jakarta\mail\jakarta.mail-api\2.1.2\jakarta.mail-api-2.1.2.jar	236498:1794512460286
+classpath:C:\Users\Islem\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.2\jakarta.activation-api-2.1.2.jar	66096:1794512460759
+classpath:C:\Users\Islem\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.1\jakarta.xml.bind-api-4.0.1.jar	130002:1794512460943
+classpath:C:\Users\Islem\.m2\repository\jakarta\xml\soap\jakarta.xml.soap-api\3.0.1\jakarta.xml.soap-api-3.0.1.jar	38036:1794512461283
+classpath:C:\Users\Islem\.m2\repository\jakarta\xml\ws\jakarta.xml.ws-api\4.0.1\jakarta.xml.ws-api-4.0.1.jar	75282:1794512461011
+classpath:C:\Users\Islem\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar	26378:1794512461270

@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://ws.houseiq.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://ws.houseiq.com/">
+
+<xs:element name="getDatasetStats" type="tns:getDatasetStats"/>
+
+<xs:element name="getDatasetStatsResponse" type="tns:getDatasetStatsResponse"/>
+
+<xs:element name="getStatus" type="tns:getStatus"/>
+
+<xs:element name="getStatusResponse" type="tns:getStatusResponse"/>
+
+<xs:element name="predictPrice" type="tns:predictPrice"/>
+
+<xs:element name="predictPriceResponse" type="tns:predictPriceResponse"/>
+
+<xs:complexType name="getStatus">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="getStatusResponse">
+<xs:sequence>
+<xs:element name="statusReport" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="predictPrice">
+<xs:sequence>
+<xs:element name="houseFeatures" type="tns:housePricePrediction" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="housePricePrediction">
+<xs:sequence>
+<xs:element name="bsmtFullBath" type="xs:int"/>
+<xs:element name="bsmtHalfBath" type="xs:int"/>
+<xs:element name="bsmtQual" type="xs:string" minOccurs="0"/>
+<xs:element name="centralAir" type="xs:string" minOccurs="0"/>
+<xs:element name="exterQual" type="xs:string" minOccurs="0"/>
+<xs:element name="fireplaces" type="xs:int"/>
+<xs:element name="foundation" type="xs:string" minOccurs="0"/>
+<xs:element name="fullBath" type="xs:int"/>
+<xs:element name="garageArea" type="xs:int"/>
+<xs:element name="garageCars" type="xs:int"/>
+<xs:element name="grLivArea" type="xs:int"/>
+<xs:element name="halfBath" type="xs:int"/>
+<xs:element name="houseStyle" type="xs:string" minOccurs="0"/>
+<xs:element name="kitchenQual" type="xs:string" minOccurs="0"/>
+<xs:element name="lotArea" type="xs:int"/>
+<xs:element name="msZoning" type="xs:string" minOccurs="0"/>
+<xs:element name="neighborhood" type="xs:string" minOccurs="0"/>
+<xs:element name="openPorchSF" type="xs:int"/>
+<xs:element name="overallQual" type="xs:int"/>
+<xs:element name="saleCondition" type="xs:string" minOccurs="0"/>
+<xs:element name="saleType" type="xs:string" minOccurs="0"/>
+<xs:element name="totRmsAbvGrd" type="xs:int"/>
+<xs:element name="totalBsmtSF" type="xs:int"/>
+<xs:element name="woodDeckSF" type="xs:int"/>
+<xs:element name="yearBuilt" type="xs:int"/>
+<xs:element name="yrSold" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="predictPriceResponse">
+<xs:sequence>
+<xs:element name="predictedPrice" type="xs:double"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getDatasetStats">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="getDatasetStatsResponse">
+<xs:sequence>
+<xs:element name="statsJson" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

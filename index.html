@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HouseIQ — Architecture SOA Hybride & REST</title>
+  <style>
+    /* =============================================
+     RESET & BASE
+  ============================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #080c14;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --neon-blue: #00d4ff;
+      --neon-purple: #a855f7;
+      --neon-green: #10b981;
+      --neon-orange: #f59e0b;
+      --neon-red: #ef4444;
+      --text-primary: #f0f4ff;
+      --text-secondary: #94a3b8;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    /* =============================================
+     BACKGROUND ANIMATED PARTICLES
+  ============================================= */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* =============================================
+     PRESENTATION SHELL
+  ============================================= */
+    .presentation {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =============================================
+     HEADER / NAV
+  ============================================= */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(8, 12, 20, 0.8);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .slide-counter {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-bar-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+      transition: width 0.5s ease;
+      box-shadow: 0 0 8px var(--neon-blue);
+    }
+
+    /* =============================================
+     SLIDES CONTAINER
+  ============================================= */
+    .slides-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 48px;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.55s cubic-bezier(.4, 0, .2, 1), transform 0.55s cubic-bezier(.4, 0, .2, 1);
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    /* =============================================
+     GLASS CARD
+  ============================================= */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* =============================================
+     SLIDE 1 — INTRODUCTION
+  ============================================= */
+    .slide-1-content {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 30px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neon-purple);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-purple);
+      box-shadow: 0 0 8px var(--neon-purple);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.4);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-title {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      animation: fadeInDown 0.7s ease 0.1s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+      animation: fadeInDown 0.7s ease 0.2s both;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+      animation: fadeInUp 0.7s ease 0.3s both;
+    }
+
+    .tech-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .tech-pill:hover {
+      transform: translateY(-3px);
+    }
+
+    .tech-pill.blue {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: rgba(0, 212, 255, 0.4);
+      color: var(--neon-blue);
+    }
+
+    .tech-pill.blue:hover {
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .tech-pill.purple {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: rgba(168, 85, 247, 0.4);
+      color: var(--neon-purple);
+    }
+
+    .tech-pill.purple:hover {
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+    }
+
+    .tech-pill.green {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--neon-green);
+    }
+
+    .tech-pill.green:hover {
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .tech-pill.orange {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--neon-orange);
+    }
+
+    .tech-pill.orange:hover {
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .cards-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+
+    .info-card {
+      flex: 1;
+      min-width: 200px;
+      max-width: 240px;
+      padding: 22px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .info-card-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .info-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .info-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+     SLIDE 2 — ARCHITECTURE ANIMATION
+  ============================================= */
+    .arch-slide {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .arch-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .arch-title h2 {
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .arch-title p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .arch-diagram {
+      width: 100%;
+      padding: 24px;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .arch-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+    }
+
+    .arch-node {
+      flex: 1;
+      max-width: 160px;
+      text-align: center;
+      position: relative;
+    }
+
+    .node-box {
+      padding: 16px 10px;
+      border-radius: 14px;
+      border: 2px solid;
+      transition: box-shadow 0.3s, transform 0.3s;
+      position: relative;
+      cursor: default;
+    }
+
+    .node-box.glow-blue {
+      border-color: rgba(0, 212, 255, 0.5);
+      background: rgba(0, 212, 255, 0.08);
+    }
+
+    .node-box.glow-purple {
+      border-color: rgba(168, 85, 247, 0.5);
+      background: rgba(168, 85, 247, 0.08);
+    }
+
+    .node-box.glow-green {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .node-box.glow-orange {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .node-box.active-node {
+      transform: scale(1.05);
+    }
+
+    .node-box.glow-blue.active-node {
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.6);
+    }
+
+    .node-box.glow-purple.active-node {
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.6);
+    }
+
+    .node-box.glow-green.active-node {
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.6);
+    }
+
+    .node-box.glow-orange.active-node {
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.6);
+    }
+
+    .node-icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .node-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .node-tech {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .connectors-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      margin: -20px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .connector {
+      flex: 1;
+      height: 2px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .connector-line {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .packet {
+      position: absolute;
+      top: -6px;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+      opacity: 0;
+      z-index: 20;
+      transition: none;
+      pointer-events: none;
+    }
+
+    .packet.blue {
+      background: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+      color: #000;
+    }
+
+    .packet.purple {
+      background: var(--neon-purple);
+      box-shadow: 0 0 10px var(--neon-purple);
+      color: #fff;
+    }
+
+    .packet.green {
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      color: #000;
+    }
+
+    .step-log {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      min-height: 70px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .step-log-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .step-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s, transform 0.4s;
+      margin-bottom: 4px;
+    }
+
+    .step-entry.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .arch-controls {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .btn-arch {
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-arch:hover {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+    }
+
+    .btn-arch.primary {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-arch.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(0, 212, 255, 0.4);
+    }
+
+    /* =============================================
+     SLIDE 3 — TECHNOLOGIE SOA
+  ============================================= */
+    .tech-slide {
+      width: 100%;
+      max-width: 1050px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 60px;
+      right: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-green));
+      opacity: 0.4;
+    }
+
+    .timeline-item {
+      flex: 1;
+      text-align: center;
+      padding: 0 10px;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin: 22px auto 14px;
+      border: 3px solid;
+      position: relative;
+      z-index: 1;
+      background: var(--bg-dark);
+    }
+
+    .timeline-dot.blue {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+    }
+
+    .timeline-dot.purple {
+      border-color: var(--neon-purple);
+      box-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .timeline-dot.green {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+
+    .timeline-year {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .timeline-label {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .timeline-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .compare-card {
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .compare-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .compare-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .compare-card-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .compare-card-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .compare-list li .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tag.blue {
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+    }
+
+    .tag.purple {
+      background: rgba(168, 85, 247, 0.15);
+      color: var(--neon-purple);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .tag.green {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--neon-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .tag.orange {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--neon-orange);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .tag.red {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--neon-red);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .bottom-banner {
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(0, 212, 255, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .bottom-banner-icon {
+      font-size: 28px;
+    }
+
+    .bottom-banner-text {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .bottom-banner-text strong {
+      color: var(--neon-green);
+    }
+
+    /* =============================================
+     SLIDE 4 — QUIZ
+  ============================================= */
+    .quiz-slide {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .quiz-header h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .quiz-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quiz-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid var(--glass-border);
+      transition: all 0.3s;
+    }
+
+    .quiz-dot.answered {
+      background: var(--neon-green);
+      border-color: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+    }
+
+    .quiz-dot.current {
+      background: var(--neon-blue);
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 8px var(--neon-blue);
+    }
+
+    .quiz-score {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .quiz-score span {
+      color: var(--neon-green);
+      font-weight: 700;
+    }
+
+    .question-box {
+      padding: 24px 28px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: rgba(0, 212, 255, 0.5);
+      background: rgba(0, 212, 255, 0.08);
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-btn.correct {
+      border-color: var(--neon-green);
+      background: rgba(16, 185, 129, 0.12);
+      transform: none;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--neon-green);
+      color: #000;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--neon-red);
+      background: rgba(239, 68, 68, 0.1);
+      transform: none;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--neon-red);
+      color: #fff;
+    }
+
+    .feedback-box {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-top: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      animation: fadeInUp 0.4s ease both;
+    }
+
+    .feedback-box.correct-fb {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .feedback-box.wrong-fb {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .feedback-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feedback-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feedback-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .quiz-btn {
+      padding: 11px 26px;
+      border-radius: 30px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .quiz-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+
+    .quiz-btn.next-btn {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      border-color: transparent;
+      color: white;
+    }
+
+    .quiz-btn.next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 212, 255, 0.3);
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 32px;
+    }
+
+    .quiz-result h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .score-display {
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      margin: 20px 0;
+    }
+
+    /* =============================================
+     FOOTER NAVIGATION
+  ============================================= */
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(8, 12, 20, 0.8);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 30px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      background: rgba(0, 212, 255, 0.08);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.next-main {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.25);
+    }
+
+    .nav-btn.next-main:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(0, 212, 255, 0.4);
+      color: white;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      border-color: transparent;
+    }
+
+    .dots-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .nav-dot.active {
+      background: var(--neon-blue);
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+      width: 24px;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="presentation">
+    <header class="header" style="position:relative;">
+      <div class="logo">
+        <div class="logo-icon">🏠</div>
+        <span class="logo-text">HouseIQ</span>
+      </div>
+      <div class="slide-counter" id="slideCounter">Slide 1 / 4</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width:25%"></div>
+      </div>
+    </header>
+
+    <div class="slides-container">
+      <!-- SLIDE 1: INTRODUCTION -->
+      <div class="slide active" id="slide-1">
+        <div class="slide-1-content">
+          <div class="badge">🎓 Architecture Orientée Services — SOA</div>
+          <h1 class="slide-title">Prédire le Prix d'une Maison avec<br><span class="gradient-text">HouseIQ</span></h1>
+          <p class="slide-subtitle">
+            Un système intelligent basé sur une <strong>architecture SOA hybride</strong> combinant
+            SOAP, REST et Machine Learning pour estimer les prix immobiliers en temps réel.
+          </p>
+          <div class="tech-stack">
+            <div class="tech-pill blue">🌐 Client Web</div>
+            <div class="tech-pill purple">📋 UDDI (Annuaire)</div>
+            <div class="tech-pill blue">⚙️ SOAP / JAX-WS (Java)</div>
+            <div class="tech-pill green">🐍 REST / FastAPI (Python)</div>
+            <div class="tech-pill orange">🤖 Modèle ML</div>
+          </div>
+          <div class="cards-row">
+            <div class="glass-card info-card">
+              <span class="info-card-icon">🏗️</span>
+              <div class="info-card-title text-blue">Architecture Hybride</div>
+              <div class="info-card-desc">SOAP pour l'interopérabilité + REST pour la légèreté et la performance</div>
+            </div>
+            <div class="glass-card info-card">
+              <span class="info-card-icon">🔍</span>
+              <div class="info-card-title text-purple">Découverte Dynamique</div>
+              <div class="info-card-desc">L'annuaire UDDI permet au client de localiser le service à la volée via WSDL
+              </div>
+            </div>
+            <div class="glass-card info-card">
+              <span class="info-card-icon">🤖</span>
+              <div class="info-card-title text-green">Intelligence ML</div>
+              <div class="info-card-desc">Modèle de régression entraîné sur des données immobilières réelles</div>
+            </div>
+            <div class="glass-card info-card">
+              <span class="info-card-icon">📡</span>
+              <div class="info-card-title text-orange">Interopérabilité</div>
+              <div class="info-card-desc">Communication polyglotte Java ↔ Python via contrats standardisés</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: ARCHITECTURE ANIMÉE -->
+      <div class="slide" id="slide-2">
+        <div class="arch-slide">
+          <div class="arch-title">
+            <h2>🔄 Flux de Requête — <span class="gradient-text">Cycle de Vie SOA</span></h2>
+            <p>Visualisez le voyage d'une requête de prédiction à travers l'architecture</p>
+          </div>
+          <div class="glass-card arch-diagram">
+            <div class="arch-nodes" id="archNodes">
+              <div class="arch-node">
+                <div class="node-box glow-blue" id="node-client"><span class="node-icon">💻</span>
+                  <div class="node-name">Client Web</div>
+                  <div class="node-tech">HTML / JS</div>
+                </div>
+              </div>
+              <div class="connector" id="conn-1">
+                <div class="connector-line">
+                  <div class="packet blue" id="pkt-1">▶</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <div class="node-box glow-purple" id="node-uddi"><span class="node-icon">📋</span>
+                  <div class="node-name">Annuaire UDDI</div>
+                  <div class="node-tech">Registre WS</div>
+                </div>
+              </div>
+              <div class="connector" id="conn-2">
+                <div class="connector-line">
+                  <div class="packet purple" id="pkt-2">▶</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <div class="node-box glow-blue" id="node-java"><span class="node-icon">☕</span>
+                  <div class="node-name">Service SOAP</div>
+                  <div class="node-tech">Java / JAX-WS</div>
+                </div>
+              </div>
+              <div class="connector" id="conn-3">
+                <div class="connector-line">
+                  <div class="packet green" id="pkt-3">▶</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <div class="node-box glow-green" id="node-python"><span class="node-icon">🐍</span>
+                  <div class="node-name">Service REST</div>
+                  <div class="node-tech">Python / FastAPI</div>
+                </div>
+              </div>
+              <div class="connector" id="conn-4">
+                <div class="connector-line">
+                  <div class="packet blue" id="pkt-4">▶</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <div class="node-box glow-orange" id="node-ml"><span class="node-icon">🤖</span>
+                  <div class="node-name">Modèle ML</div>
+                  <div class="node-tech">scikit-learn</div>
+                </div>
+              </div>
+            </div>
+            <div class="step-log">
+              <div class="step-log-title">📡 Journal des Étapes</div>
+              <div id="stepEntries">
+                <div class="step-entry visible" id="step-idle">
+                  <div class="step-dot" style="background:#94a3b8"></div>
+                  <span>Cliquez sur <strong>"Lancer la Simulation"</strong> pour visualiser le flux...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="arch-controls">
+            <button class="btn-arch" id="btnReset" onclick="resetAnimation()">↺ Réinitialiser</button>
+            <button class="btn-arch primary" id="btnLaunch" onclick="launchAnimation()">▶ Lancer la Simulation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: TECHNOLOGIE SOA -->
+      <div class="slide" id="slide-3">
+        <div class="tech-slide">
+          <div class="section-header">
+            <h2>🚀 Évolution des <span class="gradient-text">Technologies SOA</span></h2>
+            <p>Du middleware classique aux microservices modernes</p>
+          </div>
+          <div class="glass-card" style="padding: 20px 28px; margin-bottom: 20px;">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot blue"></div>
+                <div class="timeline-year">Années 90</div>
+                <div class="timeline-label text-blue">CORBA / RMI</div>
+                <div class="timeline-desc">Middleware distribué propriétaire. Couplage fort, complexe, non interopérable
+                  entre langages.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot purple"></div>
+                <div class="timeline-year">2000–2010</div>
+                <div class="timeline-label text-purple">Web Services SOAP</div>
+                <div class="timeline-desc">1ère génération SOA. WSDL + UDDI + SOAP sur HTTP. Standard W3C, indépendant
+                  du langage.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot green"></div>
+                <div class="timeline-year">2010–Aujourd'hui</div>
+                <div class="timeline-label text-green">REST & Microservices</div>
+                <div class="timeline-desc">Jakarta EE / JAX-RS. Léger, Stateless, JSON, URLs ressources. Standard
+                  moderne.</div>
+              </div>
+            </div>
+          </div>
+          <div class="compare-grid">
+            <div class="glass-card compare-card">
+              <div class="compare-card-header">
+                <div class="compare-icon"
+                  style="background:rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3);">📦</div>
+                <div>
+                  <div class="compare-card-name text-purple">SOAP</div>
+                  <div class="compare-card-sub">Simple Object Access Protocol</div>
+                </div>
+              </div>
+              <ul class="compare-list">
+                <li><span class="tag purple">Format</span> XML — Enveloppe SOAP stricte et verbeuse</li>
+                <li><span class="tag purple">État</span> Stateful possible — maintien de session</li>
+                <li><span class="tag purple">Contrat</span> WSDL obligatoire (fichier de description)</li>
+                <li><span class="tag purple">Style</span> RPC — appel de méthodes/fonctions distantes</li>
+                <li><span class="tag red">⚠ Lourd</span> Overhead XML élevé, configuration complexe</li>
+              </ul>
+            </div>
+            <div class="glass-card compare-card">
+              <div class="compare-card-header">
+                <div class="compare-icon"
+                  style="background:rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3);">⚡</div>
+                <div>
+                  <div class="compare-card-name text-green">REST</div>
+                  <div class="compare-card-sub">Representational State Transfer</div>
+                </div>
+              </div>
+              <ul class="compare-list">
+                <li><span class="tag green">Format</span> JSON — Léger, lisible, natif JavaScript</li>
+                <li><span class="tag green">État</span> Stateless — chaque requête est autonome</li>
+                <li><span class="tag green">Contrat</span> OpenAPI/Swagger (optionnel mais standard)</li>
+                <li><span class="tag green">Style</span> Ressources — GET/POST/PUT/DELETE HTTP</li>
+                <li><span class="tag green">✓ Léger</span> Performance optimale, scalabilité horizontale</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bottom-banner">
+            <div class="bottom-banner-icon">💡</div>
+            <div class="bottom-banner-text">
+              <strong>Notre projet HouseIQ</strong> utilise un <strong>modèle hybride optimal</strong> :
+              SOAP (Java/JAX-WS) pour l'<strong>interopérabilité et les standards d'entreprise</strong>,
+              et REST (Python/FastAPI) pour la <strong>communication légère avec le modèle ML</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: QUIZ INTERACTIF -->
+      <div class="slide" id="slide-4">
+        <div class="quiz-slide">
+          <div class="quiz-header">
+            <h2>🎯 Quiz <span class="gradient-text">Interactif</span> — Questions du Cours</h2>
+            <p style="color:var(--text-secondary); font-size:14px; margin-top:4px;">Testez vos connaissances en Architecture SOA, REST et SOAP</p>
+          </div>
+          <div class="quiz-progress-wrap">
+            <div class="quiz-dots" id="quizDots"></div>
+          </div>
+          <div class="quiz-score" id="quizScore">Score : <span id="scoreNum">0</span> / <span id="scoreTotal">12</span>
+          </div>
+          <div id="quizContainer"></div>
+          <div class="quiz-nav" id="quizNav">
+            <button class="quiz-btn" id="btnPrevQ" onclick="prevQuestion()">← Précédent</button>
+            <button class="quiz-btn next-btn" id="btnNextQ" onclick="nextQuestion()">Suivant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-nav">
+      <button class="nav-btn" id="btnPrev" onclick="prevSlide()" disabled>← Précédent</button>
+      <div class="dots-nav" id="dotsNav">
+        <div class="nav-dot active" onclick="goToSlide(0)"></div>
+        <div class="nav-dot" onclick="goToSlide(1)"></div>
+        <div class="nav-dot" onclick="goToSlide(2)"></div>
+        <div class="nav-dot" onclick="goToSlide(3)"></div>
+      </div>
+      <button class="nav-btn next-main" id="btnNext" onclick="nextSlide()">Suivant →</button>
+    </footer>
+  </div>
+
+  <script>
+    /* ================================================
+       BACKGROUND PARTICLES
+    ================================================ */
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      class Particle {
+        constructor() { this.reset(true); }
+        reset(rand) {
+          this.x = Math.random() * w; this.y = rand ? Math.random() * h : h + 10;
+          this.r = Math.random() * 1.5 + 0.3; this.vy = -(Math.random() * 0.4 + 0.1);
+          this.vx = (Math.random() - 0.5) * 0.2; this.life = Math.random() * 0.5 + 0.3;
+          this.maxLife = this.life;
+          const cols = ['rgba(0,212,255,', 'rgba(168,85,247,', 'rgba(16,185,129,'];
+          this.col = cols[Math.floor(Math.random() * cols.length)];
+        }
+        update() {
+          this.x += this.vx; this.y += this.vy; this.life -= 0.002;
+          if (this.life <= 0 || this.y < -10) this.reset(false);
+        }
+        draw() {
+          ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = this.col + (this.life / this.maxLife * 0.6) + ')'; ctx.fill();
+        }
+      }
+      resize(); window.addEventListener('resize', resize);
+      for (let i = 0; i < 120; i++) particles.push(new Particle());
+      function loop() { ctx.clearRect(0, 0, w, h); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(loop); }
+      loop();
+    })();
+
+    /* ================================================
+       SLIDE NAVIGATION
+    ================================================ */
+    let currentSlide = 0;
+    const totalSlides = 4;
+    function goToSlide(idx) {
+      if (idx === currentSlide) return;
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.nav-dot');
+      slides[currentSlide].classList.remove('active');
+      slides[currentSlide].classList.add('exit-left');
+      setTimeout(() => slides[currentSlide].classList.remove('exit-left'), 600);
+      currentSlide = idx;
+      slides[currentSlide].classList.add('active');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      document.getElementById('btnNext').disabled = currentSlide === totalSlides - 1;
+      document.getElementById('slideCounter').textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+      document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      if (currentSlide === 1) resetAnimation();
+      if (currentSlide === 3) initQuiz();
+    }
+    function nextSlide() { if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+
+    /* ================================================
+       ARCHITECTURE ANIMATION
+    ================================================ */
+    const animSteps = [
+      { from: 'node-client', to: 'node-uddi', conn: 'conn-1', pkt: 'pkt-1', pktClass: 'blue', label: '① Le Client Web interroge l\'Annuaire UDDI pour localiser le service de prédiction.', color: '#00d4ff', activateNodes: ['node-client', 'node-uddi'] },
+      { from: 'node-uddi', to: 'node-client', conn: 'conn-1', pkt: 'pkt-1', pktClass: 'purple', reverse: true, label: '② L\'Annuaire UDDI retourne le contrat WSDL (URL + interface du service Java).', color: '#a855f7', activateNodes: ['node-uddi'] },
+      { from: 'node-client', to: 'node-java', conn: 'conn-2', pkt: 'pkt-2', pktClass: 'purple', label: '③ Le Client envoie une requête SOAP (XML) au Service Java. Le Skeleton reçoit et désérialise.', color: '#a855f7', activateNodes: ['node-client', 'node-java'] },
+      { from: 'node-java', to: 'node-python', conn: 'conn-3', pkt: 'pkt-3', pktClass: 'green', label: '④ Le Skeleton Java appelle le Service REST Python (FastAPI) via HTTP/JSON.', color: '#10b981', activateNodes: ['node-java', 'node-python'] },
+      { from: 'node-python', to: 'node-ml', conn: 'conn-4', pkt: 'pkt-4', pktClass: 'blue', label: '⑤ FastAPI invoque le Modèle ML qui effectue la prédiction de prix.', color: '#00d4ff', activateNodes: ['node-python', 'node-ml'] },
+      { from: 'node-ml', to: 'node-python', conn: 'conn-4', pkt: 'pkt-4', pktClass: 'green', reverse: true, label: '⑥ Le Modèle ML retourne le prix prédit → FastAPI renvoie la réponse JSON.', color: '#10b981', activateNodes: ['node-ml', 'node-python'] },
+      { from: 'node-python', to: 'node-java', conn: 'conn-3', pkt: 'pkt-3', pktClass: 'green', reverse: true, label: '⑦ FastAPI renvoie la réponse JSON au service Java. Le Skeleton sérialise en SOAP/XML.', color: '#10b981', activateNodes: ['node-python', 'node-java'] },
+      { from: 'node-java', to: 'node-client', conn: 'conn-2', pkt: 'pkt-2', pktClass: 'blue', reverse: true, label: '⑧ Le Service Java renvoie la réponse SOAP finale au Client Web. Affichage du prix ! 🎉', color: '#00d4ff', activateNodes: ['node-java', 'node-client'] }
+    ];
+
+    let animRunning = false, animAbort = false;
+    function resetAnimation() {
+      animAbort = true;
+      setTimeout(() => {
+        animAbort = false; animRunning = false;
+        document.querySelectorAll('.node-box').forEach(n => n.classList.remove('active-node'));
+        document.querySelectorAll('.packet').forEach(p => { p.style.opacity = '0'; p.style.left = '0'; });
+        document.getElementById('stepEntries').innerHTML = `<div class="step-entry visible" id="step-idle"><div class="step-dot" style="background:#94a3b8"></div><span>Cliquez sur <strong>"Lancer la Simulation"</strong> pour visualiser le flux...</span></div>`;
+        document.getElementById('btnLaunch').disabled = false;
+        document.getElementById('btnLaunch').textContent = '▶ Lancer la Simulation';
+      }, 50);
+    }
+    function sleep(ms) { return new Promise(resolve => { const id = setInterval(() => { if (animAbort) { clearInterval(id); resolve(); } }, 50); setTimeout(() => { clearInterval(id); resolve(); }, ms); }); }
+    async function animatePacket(step) {
+      const pkt = document.getElementById(step.pkt);
+      const connLine = document.getElementById(step.conn)?.querySelector('.connector-line');
+      if (!pkt || !connLine) return;
+      const lineWidth = connLine.offsetWidth;
+      pkt.style.transition = 'none'; pkt.style.left = step.reverse ? (lineWidth - 14) + 'px' : '0px'; pkt.style.opacity = '1'; pkt.className = 'packet ' + step.pktClass;
+      await sleep(50);
+      pkt.style.transition = 'left 0.8s cubic-bezier(.4,0,.2,1), opacity 0.3s';
+      pkt.style.left = step.reverse ? '0px' : (lineWidth - 14) + 'px';
+      await sleep(900); pkt.style.opacity = '0';
+    }
+    function addStepEntry(step) {
+      const idle = document.getElementById('step-idle'); if (idle) idle.remove();
+      const container = document.getElementById('stepEntries');
+      const div = document.createElement('div'); div.className = 'step-entry';
+      div.innerHTML = `<div class="step-dot" style="background:${step.color}; box-shadow: 0 0 6px ${step.color}"></div><span>${step.label}</span>`;
+      container.appendChild(div); setTimeout(() => div.classList.add('visible'), 10); container.scrollTop = container.scrollHeight;
+    }
+    async function launchAnimation() {
+      if (animRunning) return; animRunning = true; animAbort = false;
+      document.getElementById('btnLaunch').disabled = true; document.getElementById('btnLaunch').textContent = '⏳ Simulation en cours...';
+      for (let i = 0; i < animSteps.length; i++) {
+        if (animAbort) break; const step = animSteps[i];
+        document.querySelectorAll('.node-box').forEach(n => n.classList.remove('active-node'));
+        step.activateNodes.forEach(id => document.getElementById(id)?.classList.add('active-node'));
+        addStepEntry(step); await animatePacket(step); if (animAbort) break; await sleep(300);
+      }
+      if (!animAbort) {
+        document.getElementById('btnLaunch').textContent = '✓ Simulation Terminée';
+        document.querySelectorAll('.node-box').forEach(n => n.classList.add('active-node'));
+        const container = document.getElementById('stepEntries');
+        const div = document.createElement('div'); div.className = 'step-entry';
+        div.innerHTML = `<div class="step-dot" style="background:#10b981; box-shadow: 0 0 6px #10b981"></div><span style="color:#10b981; font-weight:600;">🎉 Cycle complet ! Le Client reçoit la prédiction de prix.</span>`;
+        container.appendChild(div); setTimeout(() => div.classList.add('visible'), 10);
+      }
+      animRunning = false;
+    }
+
+    /* ================================================
+       QUIZ (12 Questions - REST et SOAP)
+    ================================================ */
+    const quizData = [
+      {
+        num: 1,
+        question: "Dans le cours, REST est defini comme :",
+        options: ["Un protocole de messagerie XML", "Un style d'architecture utilisant les principes du Web", "Un langage de programmation", "Un annuaire de services"],
+        correct: 1,
+        feedback: {
+          correct: "Exact. REST est un style d'architecture pour concevoir des services Web sur HTTP. SOAP, en revanche, est un protocole de messagerie.",
+          wrong: "REST est un style d'architecture. Il decrit comment les clients et services echangent des ressources, generalement via HTTP."
+        }
+      },
+      {
+        num: 2,
+        question: "Que signifie stateless pour un service REST ?",
+        options: ["Le serveur ne conserve pas le contexte de session entre les requetes; chacune contient les informations necessaires", "Le serveur ne stocke jamais de donnees", "Toutes les requetes doivent utiliser GET", "Le serveur oublie la reponse immediatement"],
+        correct: 0,
+        feedback: {
+          correct: "Oui. Chaque requete REST est autonome. Stateless ne signifie pas que le serveur ne possede aucune base de donnees.",
+          wrong: "Stateless signifie que le serveur ne depend pas d'un contexte de session conserve entre les requetes. Chaque requete apporte les informations necessaires."
+        }
+      },
+      {
+        num: 3,
+        question: "Selon l'interface uniforme REST, comment accede-t-on a une ressource ?",
+        options: ["On identifie la ressource par un URI et on la manipule avec les methodes HTTP", "On appelle toujours une methode Java par son nom", "On ajoute le nom d'une action comme /doUpdate a chaque URI", "On doit utiliser un fichier WSDL"],
+        correct: 0,
+        feedback: {
+          correct: "Exact. Un URI identifie la ressource; GET, POST, PUT et DELETE expriment les operations HTTP usuelles.",
+          wrong: "REST identifie les ressources par des URI et s'appuie sur les methodes HTTP. Les URI designent les ressources, pas des noms d'action."
+        }
+      },
+      {
+        num: 4,
+        question: "Le client envoie les caracteristiques d'une maison en JSON a /predict. Quelle methode HTTP convient ?",
+        options: ["GET", "POST", "DELETE", "OPTIONS uniquement"],
+        correct: 1,
+        feedback: {
+          correct: "Bien vu. POST convient pour envoyer un corps JSON au serveur afin qu'il traite les caracteristiques et calcule la prediction.",
+          wrong: "POST convient pour transmettre le JSON a traiter. Dans ce projet, FastAPI expose POST /predict."
+        }
+      },
+      {
+        num: 5,
+        question: "Quel principe REST permet d'intercaler une passerelle, un proxy ou un cache ?",
+        options: ["Stateless", "Layered System (systeme en couches)", "WSDL", "SOAP binding"],
+        correct: 1,
+        feedback: {
+          correct: "Exact. Layered System organise le systeme en couches; chaque couche communique avec la couche adjacente.",
+          wrong: "C'est le principe Layered System. Les couches permettent notamment d'ajouter des passerelles, des proxys ou du cache."
+        }
+      },
+      {
+        num: 6,
+        question: "Quel format structure un message SOAP ?",
+        options: ["Une enveloppe XML contenant le message SOAP", "Un objet JSON sans structure imposee", "Un fichier CSV", "Une URL seule, sans corps de message"],
+        correct: 0,
+        feedback: {
+          correct: "Oui. SOAP structure les messages en XML dans une enveloppe SOAP. HTTP est un transport courant, mais SOAP n'est pas defini uniquement par HTTP.",
+          wrong: "SOAP est un protocole de messagerie XML. Le message est structure dans une enveloppe SOAP et peut etre transporte via HTTP."
+        }
+      },
+      {
+        num: 7,
+        question: "Quel est le role principal du WSDL ?",
+        options: ["Entrainer le modele de prediction", "Decrire le contrat SOAP : types, messages, operations, binding et adresse du service", "Remplacer le serveur REST", "Stocker les sessions des clients"],
+        correct: 1,
+        feedback: {
+          correct: "Exact. Le WSDL decrit le contrat du service afin que le client sache quelles operations appeler et comment construire les messages.",
+          wrong: "Le WSDL est la description XML du Web Service : types, messages, operations, protocole/binding et endpoint."
+        }
+      },
+      {
+        num: 8,
+        question: "A quoi sert UDDI dans le cycle de vie d'un Web Service ?",
+        options: ["A publier et decouvrir des services et leurs descriptions WSDL", "A executer les predictions a la place du serveur", "A convertir automatiquement XML en JSON", "A remplacer SOAP par REST"],
+        correct: 0,
+        feedback: {
+          correct: "Oui. UDDI joue le role d'annuaire de publication et de decouverte. Il est optionnel si le client connait deja l'adresse du service.",
+          wrong: "UDDI est un annuaire de services. Dans ce projet, le registre Java est une simulation locale en memoire, pas un registre UDDI externe complet."
+        }
+      },
+      {
+        num: 9,
+        question: "Dans l'echange SOAP, que font le proxy client et le skeleton serveur ?",
+        options: ["Le proxy transforme un appel en requete SOAP; le skeleton la recoit, appelle la methode du service et prepare la reponse", "Le proxy entraine le modele et le skeleton sert l'interface HTML", "Les deux stockent le WSDL dans la base de donnees", "Le skeleton recherche les pages Web dans UDDI a chaque etape"],
+        correct: 0,
+        feedback: {
+          correct: "Exact. Le proxy serialise l'appel en SOAP/XML; le skeleton deserialise la requete, appelle l'implementation et renvoie une reponse SOAP.",
+          wrong: "Le proxy est l'intermediaire cote client et le skeleton cote serveur. Ils traduisent entre appels/objets et messages SOAP/XML."
+        }
+      },
+      {
+        num: 10,
+        question: "Dans HouseIQ, que se passe-t-il apres l'appel au service SOAP Java ?",
+        options: ["Java envoie les caracteristiques en JSON a FastAPI, qui appelle le pipeline ML et renvoie le prix", "Java appelle directement le navigateur", "FastAPI renvoie un WSDL au modele ML", "UDDI calcule le prix sans contacter les services"],
+        correct: 0,
+        feedback: {
+          correct: "C'est le flux hybride du projet : client -> SOAP/JAX-WS Java -> REST/FastAPI Python en JSON -> pipeline ML -> reponse SOAP au client.",
+          wrong: "Le service Java fait le pont entre les interfaces : il appelle REST en HTTP/JSON; FastAPI prepare les donnees d'entree et interroge le modele ML."
+        }
+      },
+      {
+        num: 11,
+        question: "Quelle distinction entre SOAP et REST est la plus juste ?",
+        options: ["SOAP est un protocole de messages; REST est un style d'architecture oriente ressources", "SOAP est toujours JSON et REST toujours XML", "REST exige un WSDL et SOAP n'a pas de contrat", "SOAP et REST designent le meme protocole"],
+        correct: 0,
+        feedback: {
+          correct: "Exact. SOAP formalise les messages et leur echange; REST organise l'acces aux ressources via URI et methodes HTTP.",
+          wrong: "SOAP est un protocole base sur des messages XML. REST est un style architectural oriente ressources et methodes HTTP."
+        }
+      },
+      {
+        num: 12,
+        question: "Le cours REST presente JAX-RS, tandis que le service REST HouseIQ est ecrit avec FastAPI. Quelle affirmation est correcte ?",
+        options: ["JAX-RS est une specification Java pour REST; FastAPI est le framework Python utilise ici", "FastAPI est l'implementation Java de SOAP", "JAX-RS est un format de donnees comme JSON", "FastAPI et JAX-WS sont deux noms pour UDDI"],
+        correct: 0,
+        feedback: {
+          correct: "Oui. Le cours illustre REST avec JAX-RS en Java; HouseIQ applique les memes principes REST avec FastAPI en Python. Le SOAP Java utilise Jakarta XML Web Services/JAX-WS.",
+          wrong: "JAX-RS concerne les services REST en Java. FastAPI est le framework REST Python du projet; JAX-WS/Jakarta XML Web Services sert au SOAP Java."
+        }
+      }
+    ];
+    let quizState = { current: 0, answered: new Array(quizData.length).fill(null), score: 0 };
+    let quizInitialized = false;
+
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+      document.getElementById('scoreTotal').textContent = quizData.length;
+      renderDots();
+      renderQuestion();
+    }
+
+    function renderDots() {
+      const dots = document.getElementById('quizDots');
+      dots.innerHTML = '';
+      quizData.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'quiz-dot' + (i === quizState.current ? ' current' : '') + (quizState.answered[i] !== null ? ' answered' : '');
+        dots.appendChild(d);
+      });
+    }
+
+    function renderQuestion() {
+      const q = quizData[quizState.current];
+      const answered = quizState.answered[quizState.current];
+      const container = document.getElementById('quizContainer');
+
+      let optionsHTML = q.options.map((opt, i) => {
+        let cls = '';
+        if (answered !== null) {
+          if (i === q.correct) cls = 'correct';
+          else if (i === answered) cls = 'wrong';
+        }
+        return `<button class="option-btn ${cls}" onclick="selectOption(${i})" ${answered !== null ? 'disabled' : ''}>
+      <span class="option-letter">${String.fromCharCode(65 + i)}</span><span>${opt}</span>
+    </button>`;
+      }).join('');
+
+      let feedbackHTML = '';
+      if (answered !== null) {
+        const isCorrect = answered === q.correct;
+        const fbClass = isCorrect ? 'correct-fb' : 'wrong-fb';
+        const fbIcon = isCorrect ? '✅' : '❌';
+        const fbTitle = isCorrect ? 'Correct !' : 'Incorrect';
+        const fbText = isCorrect ? q.feedback.correct : q.feedback.wrong;
+        feedbackHTML = `<div class="feedback-box ${fbClass}">
+      <div class="feedback-icon">${fbIcon}</div>
+      <div><div class="feedback-title">${fbTitle}</div><div class="feedback-text">${fbText}</div></div>
+    </div>`;
+      }
+
+      container.innerHTML = `<div class="glass-card question-box">
+    <div class="question-num">Question ${q.num} / ${quizData.length}</div>
+    <div class="question-text">${q.question}</div>
+    <div class="options-grid">${optionsHTML}</div>${feedbackHTML}
+  </div>`;
+
+      const btnPrev = document.getElementById('btnPrevQ');
+      const btnNext = document.getElementById('btnNextQ');
+      btnPrev.style.visibility = quizState.current === 0 ? 'hidden' : 'visible';
+
+      if (quizState.current === quizData.length - 1 && answered !== null) {
+        btnNext.textContent = '🏆 Voir les Résultats';
+        btnNext.onclick = showResults;
+      } else {
+        btnNext.textContent = 'Suivant →';
+        btnNext.onclick = nextQuestion;
+      }
+      btnNext.disabled = answered === null;
+      renderDots();
+      document.getElementById('scoreNum').textContent = quizState.score;
+    }
+
+    function selectOption(idx) {
+      if (quizState.answered[quizState.current] !== null) return;
+      const q = quizData[quizState.current];
+      quizState.answered[quizState.current] = idx;
+      if (idx === q.correct) quizState.score++;
+      renderQuestion();
+    }
+
+    function nextQuestion() { if (quizState.current < quizData.length - 1) { quizState.current++; renderQuestion(); } }
+    function prevQuestion() { if (quizState.current > 0) { quizState.current--; renderQuestion(); } }
+
+    function showResults() {
+      const score = quizState.score;
+      const total = quizData.length;
+      const pct = Math.round((score / total) * 100);
+      let emoji, msg, color;
+      if (pct === 100) { emoji = '🏆'; msg = 'Parfait ! Excellent travail !'; color = '#10b981'; }
+      else if (pct >= 75) { emoji = '🌟'; msg = 'Très bien ! Bonne maîtrise du cours !'; color = '#00d4ff'; }
+      else if (pct >= 50) { emoji = '📚'; msg = 'Pas mal ! Révisez les points manqués.'; color = '#f59e0b'; }
+      else { emoji = '💪'; msg = 'Continuez à réviser, vous progresserez !'; color = '#ef4444'; }
+
+      document.getElementById('quizContainer').innerHTML = `<div class="glass-card quiz-result">
+    <div style="font-size:4rem; margin-bottom:16px;">${emoji}</div>
+    <h3 style="font-size:1.6rem; margin-bottom:8px;">${msg}</h3>
+    <div class="score-display" style="color:${color}">${pct}%</div>
+    <p style="color:var(--text-secondary); margin-bottom:24px;">Vous avez répondu correctement à <strong style="color:${color}">${score}</strong> question(s) sur <strong>${total}</strong></p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      ${quizData.map((q, i) => {
+        const a = quizState.answered[i];
+        const ok = a === q.correct;
+        return `<div style="padding:10px 18px; border-radius:12px; border:1.5px solid ${ok ? '#10b981' : '#ef4444'}; background:${ok ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.08)'}; font-size:13px;">${ok ? '✅' : '❌'} Q${q.num}</div>`;
+      }).join('')}
+    </div>
+    <button onclick="restartQuiz()" style="margin-top:24px; padding:12px 28px; border-radius:30px; background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple)); border:none; color:white; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;">🔄 Recommencer le Quiz</button>
+  </div>`;
+      document.getElementById('quizNav').style.display = 'none';
+    }
+
+    function restartQuiz() {
+      quizState = { current: 0, answered: new Array(quizData.length).fill(null), score: 0 };
+      document.getElementById('quizNav').style.display = 'flex';
+      renderQuestion();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+    });
+  </script>
+</body>
+
+</html>

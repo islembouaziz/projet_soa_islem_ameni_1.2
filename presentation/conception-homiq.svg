@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">HomiQ, comme une petite equipe</title>
+<desc id="desc">Tu demandes un prix. HomiQ transmet le message au robot, qui estime le prix. Le carnet PostgreSQL garde les annonces.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f1f7f3"/></linearGradient>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#173849" flood-opacity=".13"/></filter>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#248276"/></marker>
+  <marker id="arrow-return" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11Z" fill="#d98652"/></marker>
+  <style>
+    text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#173849}
+    .paper{fill:url(#paper);stroke:#dce9e2;stroke-width:2}
+    .card{fill:#fff;stroke:#dce8e2;stroke-width:2;filter:url(#shadow)}
+    .title{font-size:23px;font-weight:800}
+    .copy{font-size:17px;fill:#5e7480}
+    .tiny{font-size:13px;fill:#617984}
+    .label{font-size:13px;font-weight:850;letter-spacing:2px;fill:#258276}
+    .flow{fill:none;stroke:#248276;stroke-width:5;stroke-dasharray:10 12;stroke-linecap:round;marker-end:url(#arrow);animation:dash 1.1s linear infinite}
+    .flow-soft{stroke:#84a9a0;stroke-dasharray:5 8;marker-end:none}
+    .flow-return{stroke:#d98652;marker-end:url(#arrow-return)}
+    .packet{fill:#ee9864;stroke:#fff;stroke-width:3}
+    .icon-green{fill:#e5f4ed}.icon-peach{fill:#fff0e3}.icon-blue{fill:#e7f0f9}
+    @keyframes dash{to{stroke-dashoffset:-22}}
+    @media print{.flow{animation:none}}
+    @media(prefers-reduced-motion:reduce){.flow{animation:none}}
+  </style>
+</defs>
+<rect class="paper" x="2" y="2" width="1196" height="696" rx="28"/>
+<text x="42" y="58" class="label">UNE PETITE HISTOIRE</text>
+<text x="42" y="101" font-size="31" font-weight="800">La demande part. Le prix revient.</text>
+<text x="43" y="133" class="copy">Regarde les petits points qui voyagent d'un service a l'autre.</text>
+
+<!-- Moving message paths -->
+<path class="flow" d="M255 308H325"/>
+<path class="flow" d="M565 308H650"/>
+<path class="flow" d="M890 308H960"/>
+<path class="flow flow-return" d="M1060 435V615H145V435"/>
+<circle class="packet" r="9"><animateMotion dur="1.2s" repeatCount="indefinite" path="M255 308H325"/></circle>
+<circle class="packet" r="9"><animateMotion dur="1.35s" begin=".35s" repeatCount="indefinite" path="M565 308H650"/></circle>
+<circle class="packet" r="9"><animateMotion dur="1.35s" begin=".7s" repeatCount="indefinite" path="M890 308H960"/></circle>
+<circle class="packet" r="9"><animateMotion dur="4.8s" begin="1.7s" repeatCount="indefinite" path="M1060 435V615H145V435"/></circle>
+<text x="605" y="603" text-anchor="middle" class="tiny" fill="#bd7444">le prix revient</text>
+<text x="269" y="283" class="tiny">demande</text>
+<text x="577" y="283" class="tiny">message</text>
+<text x="902" y="283" class="tiny">prix</text>
+
+<!-- Child/client -->
+<g transform="translate(35 190)">
+  <rect class="card" width="220" height="245" rx="24"/>
+  <circle class="icon-green" cx="110" cy="76" r="43"/>
+  <path d="M83 82 110 57 137 82M91 77v28h38V77M105 105V88h12v17" fill="none" stroke="#248276" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="110" y="151" text-anchor="middle" class="label">TOI</text>
+  <text x="110" y="184" text-anchor="middle" class="title">Tu cherches</text>
+  <text x="110" y="211" text-anchor="middle" class="copy">une maison.</text>
+</g>
+
+<!-- HomiQ as messenger -->
+<g transform="translate(325 190)">
+  <rect class="card" width="240" height="245" rx="24"/>
+  <circle class="icon-blue" cx="120" cy="76" r="43"/>
+  <rect x="94" y="59" width="52" height="36" rx="5" fill="none" stroke="#4b7897" stroke-width="4"/>
+  <path d="m96 63 24 18 24-18" fill="none" stroke="#4b7897" stroke-width="4" stroke-linejoin="round"/>
+  <text x="120" y="151" text-anchor="middle" class="label">HOMIQ ? API</text>
+  <text x="120" y="184" text-anchor="middle" class="title">Le facteur</text>
+  <text x="120" y="211" text-anchor="middle" class="copy">porte ton message.</text>
+  <text x="120" y="232" text-anchor="middle" class="tiny">FastAPI ? REST ? 8001</text>
+</g>
+
+<!-- Model as a friendly robot -->
+<g transform="translate(650 190)">
+  <rect class="card" width="240" height="245" rx="24"/>
+  <circle class="icon-peach" cx="120" cy="76" r="43"/>
+  <rect x="94" y="57" width="52" height="40" rx="13" fill="#fff" stroke="#c47743" stroke-width="4"/>
+  <circle cx="109" cy="74" r="4" fill="#c47743"/><circle cx="131" cy="74" r="4" fill="#c47743"/>
+  <path d="M108 86h24M120 57V49" stroke="#c47743" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="120" cy="46" r="4" fill="#c47743"/>
+  <text x="120" y="151" text-anchor="middle" class="label">RANDOM FOREST</text>
+  <text x="120" y="184" text-anchor="middle" class="title">Le robot</text>
+  <text x="120" y="211" text-anchor="middle" class="copy">compare les maisons.</text>
+</g>
+
+<!-- Returned answer -->
+<g transform="translate(960 190)">
+  <rect class="card" width="205" height="245" rx="24"/>
+  <circle class="icon-green" cx="102" cy="76" r="43"/>
+  <path d="m75 78 27-24 27 24M82 73v31h40V73M97 104V85h13v19" fill="none" stroke="#248276" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="58" r="15" fill="#f6c46b" stroke="#fff" stroke-width="3"/>
+  <text x="130" y="64" text-anchor="middle" font-size="17" font-weight="900">$</text>
+  <text x="102" y="151" text-anchor="middle" class="label">LA REPONSE</text>
+  <text x="102" y="184" text-anchor="middle" class="title">Un prix</text>
+  <text x="102" y="211" text-anchor="middle" class="copy">revient vers toi.</text>
+</g>
+
+<!-- The database notebook -->
+<path class="flow flow-soft" d="M445 438V490"/>
+<g transform="translate(325 490)">
+  <rect x="0" y="0" width="240" height="110" rx="18" fill="#edf6f1" stroke="#cfe2d8" stroke-width="2"/>
+  <path d="M28 29h27v53H28zM34 40h15M34 50h15M34 60h11" fill="none" stroke="#248276" stroke-width="3" stroke-linecap="round"/>
+  <text x="72" y="43" class="label">POSTGRESQL</text>
+  <text x="72" y="69" class="copy">Le carnet garde</text>
+  <text x="72" y="91" class="copy">les annonces.</text>
+</g>
+
+<rect x="42" y="642" width="1114" height="42" rx="14" fill="#edf3f4"/>
+<text x="60" y="668" class="tiny">En vrai : HTTP/JSON transporte la demande. PostgreSQL garde les donnees. SOAP/Java (7000) parle aussi a REST/Python (8000).</text>
+</svg>

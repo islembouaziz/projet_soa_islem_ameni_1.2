@@ -1,0 +1,952 @@
+
+=== PAGE PDF 1 ===
+Mise en forme et transformation (XSLT)
+
+
+=== PAGE PDF 2 ===
+2
+Spécifications de feuilles de style
+•CSS - Cascading Style Sheet  
+▫Syntaxe simple pour assigner des styles à des éléments XML  
+▫<?xml-stylesheet href="css.css" type="text/css"?> 
+•XSL - Extensible Stylesheet Language 
+▫Combinaison des possibilité de DSSSL et CSS avec une syntaxe XML  
+•une feuille de style XSL est un fichier XML 
+▫XSL ne sert pas uniquement de langage de feuille de style 
+•il est aussi un très puissant manipulateur d'éléments 
+•Il permet de transformer un document XML source en un autre 
+–Modifications possible de la structure
+Mme Amel ZAYAN
+
+=== PAGE PDF 3 ===
+3
+XSL : caractéristiques 
+•Un langage de manipulation d'arbres 
+▫Change un dialecte XML en un autre 
+▫Langage déclaratif basé sur la recherche de motifs dans un arbre 
+▫Transformation dirigée par le document 
+▫Pas vraiment un langage de formatage 
+•Un langage de réécriture pour XML subdivisé en: 
+▫XSLT (Transformation) : est un langage permettant de produire un 
+document XML ou texte a partir d'un autre document par application de 
+règles de transformation 
+•est basé sur les manipulations de modèles (templates). Un modèle 
+contient le texte (éléments, attributs, texte...) de remplacement d'un 
+élément donné 
+▫XSL-FO (Formatting Object) : est une DTD XML qui définie la 
+présentation d'un texte sur un document papier (PS, GV, PDF,DPS) 
+▫Utilise XPath pour la localisation des nœuds
+Mme Amel ZAYAN
+
+=== PAGE PDF 4 ===
+4
+XSL : Principe
+•Un document XML + une feuille de style XSL -> processeur 
+XSLT -> un document XML (ou autre format de sortie, 
+HTML, ...) 
+▫Analyse un document XML 
+▫Trouve les noeuds sur l'arbre en mémoire (DOM) correspondant aux 
+règles XSL 
+▫Génère un nouvel arbre DOM à partir des instructions de ces règles 
+▫"Imprime" le XML résultant 
+•XSL joue un rôle de pivot entre document original et celui de 
+sortie
+Mme Amel ZAYAN
+Document source
+Feuille de style XSLT
+Document de sortie
+Processeur
+XSLT
+
+=== PAGE PDF 5 ===
+5
+Structure d'un document XSL
+•Comme tout document XML, un document XSL contient : 
+▫un prologue <?xml version="1.0" encoding="ISO-8859-1"?> 
+▫un élément <xsl:stylesheet> 
+•Est racine du document XSL 
+•Contient les attributs : 
+–id est l'identifiant unique de la feuille de style. 
+–version est le numéro de version de la feuille de style XSLT. A l'heure 
+actuelle, la version peut être : 1.0, 1.1 ou 2.0. 
+–xsmlns:pre correspond à la définition de l'espace de noms. 
+–pre indique le préfixe qui sera utilisé dans la feuille de style pour faire 
+référence à l'URI de l'espace nominal 
+<xsl:stylesheet id="id" version="number" xmlns:pre="URI">  
+–Exemples : 
+»<xsl:stylesheet version="1.0" xmlns:xsl="uri:xsl">  
+  ... permet d'avoir accès uniquement à des fonctions de base. 
+»<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/
+Transform">  
+... permet d'avoir accès à des fonctions évoluées d'XSLT 
+•Imbriquer d’autres éléments de mise en forme  
+–... déclarations optionnelles ... 
+–... règles de transformation ...
+Mme Amel ZAYAN
+
+=== PAGE PDF 6 ===
+6
+XSLT : éléments du premier niveau
+•Les éléments du premier niveau d’une feuille XSL
+xsl:attribute-set Définit un groupe d’attributs
+xsl:decimal-format Définit un format d’affichage pour les numériques
+xsl:import Importe d’un programme XSLT
+xsl:include Inclusion d’un programme XSLT
+xsl:key Définit une clé pour un groupe de noeuds
+xsl:namespace-aliasDéfinit des alias pour certains espaces de nom
+xsl:output Indique le format de sortie (HTML, XML, texte)
+xsl:param Définit un paramètre
+xsl:preserve-space Conserve les noeuds blancs (noeuds constitué 
+uniquement d’espaces) pour certains éléments
+xsl:strip-space Supprime les noeuds blancs pour certains éléments
+xsl:template Définit une règle XSLT
+xsl:variable Définit une variable XSLT
+Mme Amel ZAYAN
+
+=== PAGE PDF 7 ===
+7
+Déclaration optionnelle du format de sortie 
+•<xsl:output> 
+▫Cet élément permet de spécifier des options concernant l'arbre de 
+sortie 
+•Placer comme premier enfant de <xsl:stylesheet> 
+▫L'utilisation de cet élément est de la forme : 
+<xsl:output 
+ method="xml"|"html"|"text" 
+ version="nmtoken" 
+ encoding="chaine" 
+ omit-xml-declaration="yes"|"no"  
+ standalone="yes"|"no" 
+ doctype-public="chaine" 
+ doctype-system="chaine" 
+ cdata-section-elements=elt 
+ indent="yes"|"no" 
+ media-type="chaine"  
+/>
+Mme Amel ZAYAN
+
+=== PAGE PDF 8 ===
+8
+Format de sortie : <xsl:output> (1/3)
+▫method 
+•identifie la méthode de transformation. 
+•Dans le cas où elle est égale à text, aucune mise en forme n'est 
+effectuée.  
+▫version 
+•identifie la version de la méthode de sortie (xml 1.0, html 4.01...).  
+▫encoding 
+•indique la version du jeu de caractères à utiliser pour la sortie.  
+▫omit-xml-declaration 
+•indique au processeur XSLT s'il doit ajouter ou non une déclaration 
+XML.  
+▫standalone 
+•indique au processeur XSLT s'il doit créer un arbre de sortie avec ou 
+sans déclaration de type de document. 
+Mme Amel ZAYAN
+
+=== PAGE PDF 9 ===
+9
+Format de sortie : <xsl:output> (2/3)
+▫doctype-public 
+•indique l'identifiant public utilisé par la DTD associée à la 
+transformation.  
+▫doctype-system 
+•indique l'identifiant system utilisé par la DTD associée à la 
+transformation.  
+▫cdata-section-elements 
+•indique les éléments dont le contenu doit être traité lors de la 
+transformation via une section CDATA.  
+▫indent 
+•présente la transformation sous forme d'arbre dans le cas où la 
+valeur de cet attribut est égale à yes.  
+▫media-type 
+•indique le type MIME des données résultantes de la transformation. 
+Mme Amel ZAYAN
+
+=== PAGE PDF 10 ===
+10
+•XSLT est un langage XML 
+<?xml version="1.0" encoding="UTF-8"?> 
+<xsl:stylesheet version="1.0" xmlns:xsl= 
+     "http://www.w3.org/1999/XSL/Transform"> 
+   <!-- Format de sortie --> 
+   <xsl:output method="xml" version="1.0" 
+     encoding="UTF-8" indent="yes"/> 
+  <!-- ... règles XSLT ... !  
+</xsl:stylesheet>
+Exemple : <xsl:output> (3/3)
+
+=== PAGE PDF 11 ===
+11
+XSLT : Règle de transformation (1/2)
+•<xsl:template> 
+▫Cet élément définit un modèle à appliquer à un nœud et à un 
+contexte spécifiques 
+▫L'utilisation de cet élément est de la forme :  
+▫<xsl:template name="nommodele" match="expression" 
+mode="modemodele">  
+•name correspond au nom associé au modèle.  
+•match indique quel jeu de nœuds sera affecté par le modèle. 
+–Cette expression peut comprendre: 
+–un test d'existence d'attribut, 
+–le caractère | indiquant que le modèle s'applique à un élément ou à un 
+autre, 
+–ainsi que tout élément permettant de définir un jeu d'attributs.  
+•mode permet à un élément d'avoir plusieurs modèles, chacun 
+générant une sortie différente.
+Mme Amel ZAYAN
+
+=== PAGE PDF 12 ===
+12
+XSLT : Règle de transformation (2/2)
+•L’exécution d’un programme XSLT consiste à déclencher (ou 
+instancier) des règles définies par des éléments de premier 
+niveau  <xsl:template> 
+•L’instanciation d’une règle consiste à produire un fragment du 
+document résultat en fonction d’éléments littéraux, de texte et 
+d’instructions XSLT constituant le corps de règle : 
+▫Les éléments littéraux et texte sont insérés directement au résultat 
+▫Les instructions XSLT sont interprétées par le processeur XSLT
+Mme Amel ZAYAN
+
+=== PAGE PDF 13 ===
+13
+XSLT : Instructions (1/2)
+•Liste d’instruction XSL
+xsl:apply-imports Permet d’appliquer une règle importée, tout en la 
+complétant par un nouveau corps
+xsl:apply-templatesDéclenche l’application de règles
+xsl:attribute Insère un attribut dans un élément du document 
+résultat
+xsl:call-template Appelle une règle par son nom
+xsl:choose Structure de test équivalente au switch d’un langage 
+comme Java ou C++
+xsl:comment Insère un noeud Comment dans le document résultat
+xsl:copy Copie un noeud du document source dans le document 
+résultat
+xsl:copy-of Copie un noeud, ainsi que tous ses descendants
+xsl:result-document Permet de créer plusieurs documents résultats : ajouté dans 
+XSLT 2.0, mais reconnu par la plupart de processeurs XSLT 
+antérieurs, éventuellement sous un autre nom
+xsl:element Insère un noeud Element dans le document résultatMme Amel ZAYAN
+
+=== PAGE PDF 14 ===
+14
+XSLT : Instructions (2/2)
+•Liste d’instruction XSL
+xsl:fallback Règle déclenchée si le processeur ne reconnaît pas une 
+instruction
+xsl:for-each Pour effectuer des itérations
+xsl:if Pour effectuer un branchement conditionnel
+xsl:message Pour produire un message pendant le traitement XSLT
+xsl:number Permet de numéroter les noeuds du document résultat
+xsl:variable Permet de définir un paramètre
+xsl:processing-
+instruction
+Insère un noeud ProcessingInstruction dans le 
+document résultat
+xsl:text Insère un noeud Text dans le document résultat
+xsl:value-of Évalue une expression XPath et insère le résultat
+xsl:variable Permet de définir une variable
+Mme Amel ZAYAN
+
+=== PAGE PDF 15 ===
+15
+Instruction fondamentale : <xsl:value-of>
+•Permet d'insérer la valeur d'un nœud dans la 
+transformation 
+•Est évalué en fonction d'une expression 
+▫Cette expression peut correspondre à un élément, à un attribut ou 
+à tout autre nœud contenant une valeur 
+•Prend la forme :  
+▫<xsl:value-of select="expression" disable-output-
+escaping="yes"|"no"/>  
+•La valeur de select est évaluée et c'est cette évaluation qui sera 
+insérée dans la transformation.  
+•disable-output-escaping agit sur la transformation des caractères 
+–Dans le cas où sa valeur est yes, la chaîne &lt; est insérée dans la 
+transformation en tant que signe <, ce qui peut entraîner des erreurs. 
+Dans le cas contraire, la chaîne &lt; est insérée telle quelle dans la 
+transformation.
+Mme Amel ZAYAN
+
+=== PAGE PDF 16 ===
+16
+Les Expressions Xpath dans XSLT
+•Via des exemples  
+▫. : représente l’élément courant 
+▫ ..  : représenter l’élément dans  
+       lequel se trouve l’élément courant 
+▫Comment chercher le parent du parent? 
+▫ //  : sélectionner par nom tous les éléments qui sont dans l’élément 
+courant ou dans un sous-élément 
+▫* : sélectionner tous les éléments qui sont dans l’élément courant 
+▫| : sélectionner plusieurs noms d’éléments
+<xsl:template match="prenom"> <xsl:value-of 
+select="." />   </xsl:template>
+<xsl:template match="prenom"> <xsl:value-of 
+select=".." />   </xsl:template>
+donne la valeur de l’élément « personne »
+<xsl:template match="*">Ceci est un élément.</xsl:template>
+s’applique à tous les éléments
+Une expression avec « @* » sélectionne tous les attributs contenus dans un élément.
+<xsl:template match="facture|montant">   
+Ceci est un élément facture ou montant. </
+xsl:template>
+
+=== PAGE PDF 17 ===
+17
+Règles par défaut
+Traverser la racine et tous les noeuds « élément » 
+<xsl:template match="*|/"> 
+  <xsl:apply-templates/> 
+</xsl:template> 
+Sortir les feuilles « texte » et les « attributs »  
+<xsl:template match="text()|@*"> 
+  <xsl:value-of select="."/> 
+</xsl:template> 
+•Commentaires et instructions de traitement 
+<xsl:template match="processing-
+instruction()|comment()"/>
+
+=== PAGE PDF 18 ===
+18
+Valeur d'un nœud selon son type
+•Il s’agit d’un élément 
+▫Concaténation de tous les textes qui se trouvent 
+comme contenu de cet élément et de ses descendants 
+•Il s’agit d’un nœud text 
+▫Texte du nœud lui même 
+•Attribut 
+▫Valeur de l'attribut normalisée (pas d’espace de début 
+et fin) 
+•Instruction de traitement 
+▫Valeur de l'instruction de traitement  
+(sans les marques <? et ?> et sans le nom) 
+•Commentaire 
+▫Le texte du commentaire (sans les marques <!-- et -->)
+
+=== PAGE PDF 19 ===
+19
+Exemple 1
+•Arbre en entrée   
+•Template 
+<xsl:template match="carteDeVisite"> 
+   <p>Nom : <xsl:value-of select="nom"/></p> 
+</xsl:template> 
+•Arbre en sortie
+<carteDeVisite> 
+   <nom>Bekkers</nom> 
+</carteDeVisite>
+<p>nom : Bekkers</p>
+
+=== PAGE PDF 20 ===
+20
+Exemple 2
+•Arbre en entrée 
+    <note>enseigne <clé>XML</clé> au SEP</note> 
+•Template 
+ <xsl:template match="note"> 
+  <xsl:value-of select="."/> 
+ </xsl:template> 
+•En sortie 
+enseigne XML au SEP
+
+=== PAGE PDF 21 ===
+21
+Exemple 3
+•Arbre en entrée 
+    <note>enseigne <clé>XML</clé> au SEP</note> 
+•Template 
+ <xsl:template match="note"> 
+  <xsl:value-of select= "text()"/> 
+ </xsl:template> 
+•En sortie 
+enseigne 
+Seul le premier élément sélectionné est produit
+
+=== PAGE PDF 22 ===
+22
+Exemple 4
+•Arbre en entrée 
+    <note>enseigne <clé>XML</clé> au SEP</note> 
+•Template 
+ <xsl:template match="*"> 
+  <xsl:value-of select="name()"/> 
+ </xsl:template> 
+•En sortie 
+note
+
+=== PAGE PDF 23 ===
+23
+Exemple 5
+•Arbre en entrée 
+    4 cartes de visite : Bekkers, Bartold, Letertre, Apolon 
+•Template 
+<xsl:template match="/carnetDAdresse"> 
+   <xsl:value-of select="carteDeVisite/nom"/> 
+</xsl:template> 
+•En sortie 
+Bekkers 
+Seul le premier élément sélectionné est produit
+
+=== PAGE PDF 24 ===
+24
+Exemple 6
+•Arbre en entrée 
+    4 cartes de visite : Bekkers, Bartold, Letertre, Apolon 
+•Template 
+<xsl:template match="/carnetDAdresse/
+carteDeVisite"> 
+      <xsl:value-of select="nom"/> 
+</xsl:template> 
+•En sortie 
+BekkersBartoldLetertreApolon 
+Pour chaque carte de visite le template est appliqué
+
+=== PAGE PDF 25 ===
+25
+Les attributs
+•Arbre en entrée 
+    <a href="fic.txt"/> 
+•Template 
+<xsl:template match="a"> 
+   <b id="{@href}"/> 
+</xsl:template> 
+•En sortie 
+<b id="fic.txt"/>
+
+=== PAGE PDF 26 ===
+26
+Les attributs - autre moyen
+•Arbre en entrée 
+    <a href="fic.txt"/> 
+•Template 
+<xsl:template match="a"> 
+   <b><xsl:attribut name="id"> 
+         <xsl:value-of select="@href"/> 
+      </xsl:attribut></b> 
+</xsl:template> 
+•En sortie 
+<b id="fic.txt"/>
+
+=== PAGE PDF 27 ===
+27
+Élément <xsl:text>
+•Permet de sortir des espaces, des tabulations ou des 
+fins de ligne dans le document de sortie 
+<xsl:text> </xsl:text>
+
+=== PAGE PDF 28 ===
+28
+Élément <xsl:comment>
+•Sortir les commentaires à l’identique 
+<xsl:template match="comment()"> 
+   <xsl:comment> 
+      <xsl:value-of select="."/> 
+   </xsl:comment> 
+</xsl:template>
+
+=== PAGE PDF 29 ===
+29
+Élément <xsl:processing-instruction>
+•Sortir les instructions de traitement à l’identique 
+<xsl:template match="processing-
+instruction()"> 
+  <xsl:processing-instruction name="./name()"> 
+     <xsl:value-of select="."/> 
+  </xsl:processing-instruction> 
+</xsl:template>
+
+=== PAGE PDF 30 ===
+30
+Conflits de Règles
+•Règle implicite de priorité 
+▫La règle la plus sélective gagne 
+▫Parmi 2 templates de même sélectivité, le dernier dans la 
+feuille de style gagne 
+•Exemple 
+▫nom est plus sélectif que /|* 
+▫note[clé] est plus sélectif que note 
+▫ville[@codepostal=’35000’] est plus sélectif que 
+ville[@codepostal]
+
+=== PAGE PDF 31 ===
+31
+Utilisation de l’attribut « mode »
+•Définir plus d’un modèle pour un élément donné 
+•Ajouter des modèles en utilisant l’attribut « mode » qui 
+s’applique aux éléments « xsl:apply-templates » et « 
+xsl:template » 
+•La règle est très simple :  
+▫si l’élément « xsl:apply-templates » a une valeur d’attribut pour « 
+mode », alors seuls les éléments « xsl:template » ayant la même 
+valeur d’attribut pour « mode » s’appliquent
+
+=== PAGE PDF 32 ===
+32
+Exemple l’attribut « mode » (1/2) 
+•Définir plus d’un modèle pour un élément donné 
+•Voir le document « cours », par exemple 
+•afficher d’abord que la liste des noms de cours 
+•afficher après une liste détaillée comprenant le nom et la 
+description du cours :
+– INF 102 Introduction avancée 
+– INF 101 Introduction 
+– INF 103 Java
+– INF 102 Introduction avancée: Un cours d’introduction à 
+l’informatique pour futurs ingénieurs. 
+– INF 101 Introduction: Un cours d’introduction à l’informatique pour 
+les étudiants en éducation. 
+– INF 103 Java: Un cours d’introduction au Java
+
+=== PAGE PDF 33 ===
+33
+Exemple l’attribut « mode » (2/2) 
+<?xml version="1.0" encoding="ISO-8859-1"?> 
+<xsl:stylesheet version="1.0" 
+                         xmlns:xsl="http://www.w3.org/1999/XSL/Transform"> 
+     <xsl:template match="universite"> 
+         <html><body>   <p>La liste des cours en bref:</p> 
+             <ul><xsl:apply-templates select="cours" mode="initial" /> </ul> 
+             <p>La liste détaillée des cours:</p> 
+             <ul><xsl:apply-templates select="cours" mode="complet" /></ul> 
+         </body></html> 
+    </xsl:template> 
+    <xsl:template match="cours" mode="initial"> 
+        <li><xsl:value-of select="nom" /></li> 
+    </xsl:template> 
+    <xsl:template match="cours" mode="complet"> 
+      <li><xsl:value-of select="nom" /> :<xsl:value-of select="description" /></li> 
+    </xsl:template>
+
+=== PAGE PDF 34 ===
+34
+<xsl:variable>
+•Déclaration de variable 1 
+<xsl:variable name="backcolor" 
+select="'#FFFFCC'" /> 
+•Déclaration de variable 2 
+<xsl:variable name="backcolor">#FFFFCC</
+xsl:variable> 
+•Référence à une variable 
+<BODY BGCOLOR='{$backcolor}'>
+
+=== PAGE PDF 35 ===
+35
+<xsl:variable>
+•XSL est un langage à assignation unique 
+•Les « variables » sont des constantes à la manière 
+des constantes #define de C  
+•Une variable ne peut être réaffectée 
+•La visibilité d’une variable est son élément père 
+•Une variable peut en cacher une autre
+
+=== PAGE PDF 36 ===
+36
+Deux styles de programmation
+•Récursive 
+<xsl:apply-templates> 
+•Itérative 
+<xsl:for-each> 
+•Attribut select donne l’ensemble de nœuds vers lequel on 
+se déplace
+
+=== PAGE PDF 37 ===
+37
+Élement <xsl:for-each>
+•Itération sur une ensemble de nœuds 
+<xsl:template match="/carnetDAdresse"> 
+   <xsl:for-each select="carteDeVisite"> 
+      <br><xsl:value-of select="nom"/></br> 
+   </xsl:for-each> 
+</xsl:template>
+
+=== PAGE PDF 38 ===
+38
+Instruction de gestion des boucles : <xsl:sort> (1/2)
+•Permet d'effectuer un tri sur un jeu de nœuds 
+•Doit être placé soit  
+▫dans un élément <xsl:apply-templates> 
+▫dans un élément <xsl:for-each>  
+•Est un élément vide qui peut être appelé plusieurs fois pour effectuer un tri 
+multicritères 
+▫Chaque appel à cet élément provoque un tri sur un champ spécifique, dans un 
+ordre prédéfini 
+•Prend la forme :  
+▫<xsl:sort select="noeud" data-type="text"|"number"|elt 
+order="ascending"|"descending" lang=nmtoken case-order="upper-
+first"|"lower-first"/>  
+•select permet de spécifier un nœud comme clé de tri 
+•data-type correspond au type des données à trier. Dans le cas où le type 
+est number, les données sont converties puis triés 
+•order correspond à l'ordre de tri. Cet attribut vaut ascending ou descending  
+•lang spécifie quel jeu de caractères utiliser pour le tri ; par défaut, il est 
+déterminé en fonction des paramètres système  
+•case-order indique si le tri a lieu sur les majuscules ou minuscules en 
+premier
+Mme Amel ZAYAN
+
+=== PAGE PDF 39 ===
+39
+Exemple <xsl:sort>
+•Exemple : trier les cartes de visite par noms 
+<xsl:for-each select="carnetDAdresse/
+carteDeVisite"> 
+   <xsl:sort select="nom"/> 
+   ... 
+</xsl:for-each>
+
+=== PAGE PDF 40 ===
+40
+Tri sur plusieurs critères
+•Trier d’abord par noms puis par prénoms 
+<xsl:templates match="carnetDAdresse"> 
+   <xsl:apply-templates 
+select="carteDeVisite"> 
+      <xsl:sort select="nom"/> 
+      <xsl:sort select="prénom"/> 
+   </xsl:apply-templates> 
+</xsl:template>
+
+=== PAGE PDF 41 ===
+41
+Instruction de Conditions de test 
+•<xsl:if> 
+▫Permet la fragmentation du modèle dans certaines conditions 
+▫Teste la présence d'un attribut, d'un élément, de savoir si un élément 
+est bien le fils d'un autre, de tester les valeurs des éléments et attributs 
+▫Prend la forme :  
+•<xsl:if test="condition">action</xsl:if> 
+–test prend la valeur 1 ou 0 suivant le résultat de la condition (vrai ou faux). 
+–action correspond à l'action devant être effectuée (texte à afficher, second test, 
+gestion de chaîne...) 
+•<xsl:choose> 
+▫Permet de définir une liste de choix et d'affecter à chaque choix une 
+transformation différente 
+▫Chaque choix est défini par un élément <xsl:when> et un traitement 
+par défaut peut être spécifié grâce à l'élément <xsl:otherwise>
+
+=== PAGE PDF 42 ===
+42
+Élément <xsl:if>
+•Conditionnelle 
+<xsl:for-each select="carteDeVisite"> 
+  <xsl:value-of select="nom"/> 
+  <xsl:if test="position()!=last()">, </
+xsl:if> 
+</xsl:for-each> 
+•Génère une virgule après chaque nom sauf pour le dernier 
+•En sortie 
+Bekkers, Bartold, Letertre, Apolon
+
+=== PAGE PDF 43 ===
+43
+Élément <xsl:choose>
+•Conditionnelle à choix multiple 
+<xsl:choose> 
+   <xsl:when test="start-with('35',@codep)"> 
+      <!-- cas 1 --> 
+   </xsl:when> 
+   <xsl:when test="start-with('44',@codep)"> 
+      <!-- cas 2 --> 
+   </xsl:when> 
+   <xsl:otherwise> 
+      <!-- autres cas --> 
+   </xsl:otherwise> 
+</xsl:choose>
+
+=== PAGE PDF 44 ===
+44
+Initialisation conditionnelle
+•Exemple
+<xsl:variable name="code"> 
+   <xsl:choose> 
+      <xsl:when test="$niveau gt; 20"> 
+         <xsl:text>3</xsl:text> 
+      </xsl:when> 
+      <xsl:otherwise> 
+          <xsl:text>5</xsl:text> 
+     </xsl:otherwise> 
+   </xsl:choose> 
+</xsl:variable>
+if (niveau > 20) 
+   code = 3; 
+else 
+   code = 5;
+Java XSLT
+
+=== PAGE PDF 45 ===
+45
+Passage de paramètres
+•Déclaration (paramètre formel) 
+<xsl:template match="..."> 
+   <xsl:param name="p" select="0"/> 
+   ... utilisation de p ... 
+</xsl:template>   
+•Obtenir la valeur d’un paramètre  
+select="$p" 
+•Appel (paramètre effectif) 
+<xsl:apply-templates> 
+   <xsl:with-param name="p" select="$p+1"/> 
+</xsl:apply-templates>  
+Valeur par défaut
+Affectation de valeur
+
+=== PAGE PDF 46 ===
+46
+Templates només : attributs name
+•Les procédures 
+•Déclaration 
+<xsl:template name="..."> 
+   ... 
+</xsl:template>   
+•Appel 
+<xsl:call-template name="..."/>
+
+=== PAGE PDF 47 ===
+47
+Exemple (1)
+• Exemple : Mettre sous forme d’arbre 
+<a> 
+   <h1>titre 1</h1> 
+   <par>bla bla 1</par> 
+   <par>bla bla 2</par> 
+   <par>bla bla 3</par> 
+   <h1>titre 2</h1> 
+   <par>bla bla 4</par> 
+   <par>bla bla 5</par> 
+   <par>bla bla 6</par> 
+</a>
+
+=== PAGE PDF 48 ===
+48
+Exemple (2)
+<a> 
+   <h1> 
+      <titre>titre 1</titre> 
+      <p>bla bla 1</p> 
+      <p>bla bla 2</p> 
+      <p>bla bla 3</p> 
+   </h1> 
+   <h1> 
+      <titre>titre 2</titre> 
+      <p>bla bla 4</p> 
+      <p>bla bla 5</p> 
+      <p>bla bla 6</p> 
+   </h1> 
+</a>
+•Resultat attendu
+
+=== PAGE PDF 49 ===
+49
+Exemple (3)
+• Itération sur tous les éléments <h1> 
+<xsl:template match="/"> 
+  <a> 
+    <xsl:for-each select="//h1"> 
+      <h1> 
+        <titre><xsl:value-of select="."/></titre> 
+        <xsl:call-template name="frere"> 
+          <xsl:with-param name="nds" select="following-sibling::*"/>      
+        </xsl:call-template> 
+      </h1> 
+    </xsl:for-each> 
+  </a>  
+</xsl:template>
+Sélection des frères 
+qui suivent
+
+=== PAGE PDF 50 ===
+50
+Exemple (4)
+ <xsl:template name="frere"> 
+     <xsl:param name="nds"/> 
+     <xsl:choose> 
+       <xsl:when test="$nds[position()=1 and name()='par']"> 
+         <p><xsl:value-of select="$nds[1]"/></p> 
+         <xsl:call-template name="frere"> 
+            <xsl:with-param name="nds"  
+              select="$nds[position()!=1]"/> 
+         </xsl:call-template> 
+       </xsl:when> 
+       <xsl:otherwise/> 
+     </xsl:choose> 
+  </xsl:template>
+Appel récursif 
+sur les autres frères 
+après traitement 
+du premier
+Traitement du 
+premier frère si 
+c’est un élément par
+Arrêt de la récursivité 
+si le premier frère est un h1
+
+=== PAGE PDF 51 ===
+51
+Modularité
+
+=== PAGE PDF 52 ===
+52
+Modularité des documents sources
+•Document composé de plusieurs documents 
+<livre> 
+    <chapitre>chap1.xml</chapitre> 
+    <chapitre>chap2.xml</chapitre> 
+    <chapitre>chap3.xml</chapitre> 
+</livre> 
+•Utiliser la fonction document() 
+<xsl:template match="chapitre"> 
+  <xsl:apply-templates 
+        select="document(.)/*"/> 
+</xsl:template>
+
+=== PAGE PDF 53 ===
+53
+Elément <xsl:import>
+•Modularité des feuilles de style
+<xsl:stylesheet version="1.0"  
+       xmlns:xsl="http://www.w3.org/1999/XSL/Transform"> 
+ <xsl:output method="xml" version="1.0"  
+            encoding="ISO-8859-1" indent="yes"/> 
+ <xsl:import href="feuille1.xsl"/>  
+... 
+</xsl:stylesheet>
+
+=== PAGE PDF 54 ===
+54
+Elément <xsl:document>
+•Modularité des documents en sortie
+<xsl:template match="preface"> 
+   <xsl:document href="{$dir}\preface.html"> 
+      <html><body> 
+         <xsl:apply-templates/> 
+      </body></html> 
+   </xsl:document> 
+   <a href="{$dir}\preface.html">Preface</a> 
+</xsl:template>
+•Version 1.1 de XSLT 
+–Seul Saxon l’implémente actuellement
+
+=== PAGE PDF 55 ===
+55
+Instruction de gestion des boucles : <xsl:number> (1/2)
+•Permet d’insérer un nombre formaté pouvant servir de 
+compteur 
+•Prend la forme : 
+▫<xsl:number level="single"|"multiple"|"any" count="noeud" from="noeud" 
+value="expression" format="chaine" lang=nmtoken grouping-
+separator="car" grouping-size="nombre"/>  
+•level indique quels niveaux doivent être sélectionnés pour le comptage 
+•count indique quels nœuds doivent être comptés dans les niveaux 
+sélectionnés ; dans le cas où cet attribut n'est pas défini, les nœuds 
+comptés sont ceux ayant le même type que celui du nœud courant 
+•from identifie le nœud à partir duquel le comptage commence 
+•value indique l'expression correspondant à la valeur du compteur ; si cet 
+attribut n'est pas défini, le nombre inséré correspond à la position du nœud 
+(position()) 
+•format spécifie le format de l'affichage du nombre ; cela peut être un chiffre, 
+un caractère (a-z, A-Z) et comprendre un caractère de séparation tel que le 
+point (.), le trait d'union (-) ou autre. Les formats possibles sont "1", "01", "a", 
+"A", "i", "I" 
+•lang spécifie le jeu de caractères à utiliser ; par défaut, il est déterminé en 
+fonction des paramètres du système
+Mme Amel ZAYAN
+
+=== PAGE PDF 56 ===
+56
+Instruction de gestion des boucles : <xsl:number> (2/2)
+•grouping-separator identifie le caractère permettant de définir la séparation 
+entre les centaines et les milliers.  
+•grouping-size spécifie le nombre de caractères formant un groupe de chiffres 
+dans un nombre long ; le plus souvent la valeur de cet attribut est 3 
+–Ce dernier attribut fonctionne avec grouping-separator ; si l'un des deux manque, 
+ils sont ignorés.  
+•Exemple d'utilisation :  
+• <xsl:template match="section"> 
+            <xsl:element name="li"> 
+                <xsl:number format="1. "/> 
+                <xsl:value-of select="@label"/> 
+            </xsl:element> 
+            <xsl:element name="ul"> 
+                <xsl:apply-templates select="./section"/> 
+            </xsl:element> 
+    </xsl:template>
+Mme Amel ZAYAN
+
+=== PAGE PDF 57 ===
+57
+Les fonctions XPATH 
+•count (element) : compte le nombre de nœuds fournis en 
+paramétre 
+•text() : sélectionne les noeuds de texte  
+•name() : le nom d’un élément 
+•sum()
+<xsl:template match="facture"> 
+   <facture nombre="{count(montant)}" /> 
+</xsl:template>
+calculer automatiquement le nombre d’éléments « montant »
+<xsl:template match="montant"> 
+   Montant numero <xsl:number count="montant" /> 
+   est <xsl:value-of select="." />. 
+</xsl:template>
+numéroter les montants
+
+=== PAGE PDF 58 ===
+58
+Instruction d’ajout d'éléments : <xsl:element>
+•Insère un nouvel élément dans la transformation 
+•Prend la forme :  
+▫<xsl:element name="nomelement" use-attribute-sets="jeuattr">  
+•name correspond au nom de l'élément à créer 
+•use-attribute-sets correspond au jeu d'attributs à associer à l'élément créé 
+•Exemple d'utilisation : 
+<xsl:element name="p"> 
+ <xsl:value-of select="texte"/> 
+</xsl:element>  
+... permet de créer dans le fichier HTML un élément de paragraphe 
+renfermant le contenu de l'élément texte du document XML. 
+
+=== PAGE PDF 59 ===
+59
+Instruction d’ajout d‘attributs : <xsl:attribute>
+•définit un attribut et l'ajoute à l'élément résultat de la 
+transformation 
+•Prend la forme :  
+▫<xsl:attribute name="nom">valeur</xsl:attribute>  
+•name correspond au nom de l'attribut à ajouter dans le contexte courant. 
+valeur correspond à la valeur à lui donner 
+•Exemple d'utilisation :  
+▫<image><xsl:attribute name="src">test.gif</xsl:attribute></image>  
+•... permet d'ajouter à l'élément image l'attribut src et de lui affecter la valeur 
+test.gif, ce qui a pour effet de produire en sortie l'élément suivant :  
+▫<image src="test.gif"></image>  
+▫On aurait pu, de manière tout à fait équivalente, écrire  
+•<xsl:element name="image"><xsl:attribute name="src">test.gif</
+xsl:attribute></xsl:element>  
+•... ce qui a pour effet de produire en sortie  
+–<image src="test.gif"/>
+
+=== PAGE PDF 60 ===
+60
+Bilan XSLT
+•XSLT est un langage très puissant de transformation d'un 
+arbre XML en un autre 
+•XSLT permet en particulier de publier des données XML sur le 
+Web par transformation en un document HTML standard 
+•XSLT est très utilisé : 
+▫Pour publier des contenus XML 
+▫Pour transformer des formats 
+
+=== PAGE PDF 61 ===
+61
+Des références
+•XSLT Programmer’s Reference 
+Micheal H. Kay, Wrox Press 
+http://www.wrox.com 
+•Saxon : Michael Kay  
+http://saxon.sourceforge.net/ 
+très bonne documentation en ligne 
+•Xalan, Cocoon : projet Apache 
+http://xml.apache.org

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ════════════════════════════════════════════════════════════════
+  HouseIQ — WSDL (Web Services Description Language)
+  
+  Ce fichier décrit ENTIÈREMENT le contrat du Web Service SOAP :
+  - Les types de données (xsd:complexType HouseFeatures, PredictionResponse)
+  - Les messages échangés (request / response)
+  - Les opérations disponibles (portType)
+  - Le protocole de transport (binding SOAP 1.1 sur HTTP)
+  - L'adresse du endpoint (service / port)
+
+  Le client JAX-WS lit ce WSDL pour générer automatiquement le Proxy.
+  ════════════════════════════════════════════════════════════════
+-->
+<definitions
+    name        = "HousePriceService"
+    targetNamespace = "http://ws.houseiq.com/"
+    xmlns       = "http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns   = "http://ws.houseiq.com/"
+    xmlns:xsd   = "http://www.w3.org/2001/XMLSchema"
+    xmlns:soap  = "http://schemas.xmlsoap.org/wsdl/soap/"
+>
+
+  <!-- ════════════════════════════════════════════════════════
+       TYPES — Schéma XSD des données échangées
+  ════════════════════════════════════════════════════════ -->
+  <types>
+    <xsd:schema targetNamespace="http://ws.houseiq.com/">
+
+      <!-- Paramètres d'entrée (caractéristiques de la maison) -->
+      <xsd:complexType name="HouseFeatures">
+        <xsd:sequence>
+          <!-- Paramètres numériques -->
+          <xsd:element name="overallQual"   type="xsd:int"    default="5"/>
+          <xsd:element name="grLivArea"     type="xsd:int"    default="1500"/>
+          <xsd:element name="totalBsmtSF"   type="xsd:int"    default="800"/>
+          <xsd:element name="yearBuilt"     type="xsd:int"    default="2000"/>
+          <xsd:element name="yrSold"        type="xsd:int"    default="2010"/>
+          <xsd:element name="garageCars"    type="xsd:int"    default="2"/>
+          <xsd:element name="fullBath"      type="xsd:int"    default="2"/>
+          <xsd:element name="halfBath"      type="xsd:int"    default="0"/>
+          <xsd:element name="bsmtFullBath"  type="xsd:int"    default="0"/>
+          <xsd:element name="bsmtHalfBath"  type="xsd:int"    default="0"/>
+          <xsd:element name="totRmsAbvGrd"  type="xsd:int"    default="7"/>
+          <xsd:element name="fireplaces"    type="xsd:int"    default="1"/>
+          <xsd:element name="lotArea"       type="xsd:int"    default="8500"/>
+          <xsd:element name="garageArea"    type="xsd:int"    default="480"/>
+          <xsd:element name="openPorchSF"   type="xsd:int"    default="40"/>
+          <xsd:element name="woodDeckSF"    type="xsd:int"    default="0"/>
+          <!-- Paramètres catégoriels -->
+          <xsd:element name="neighborhood"  type="xsd:string" default="NAmes"/>
+          <xsd:element name="msZoning"      type="xsd:string" default="RL"/>
+          <xsd:element name="houseStyle"    type="xsd:string" default="1Story"/>
+          <xsd:element name="exterQual"     type="xsd:string" default="TA"/>
+          <xsd:element name="kitchenQual"   type="xsd:string" default="TA"/>
+          <xsd:element name="bsmtQual"      type="xsd:string" default="TA"/>
+          <xsd:element name="foundation"    type="xsd:string" default="PConc"/>
+          <xsd:element name="centralAir"    type="xsd:string" default="Y"/>
+          <xsd:element name="saleType"      type="xsd:string" default="WD"/>
+          <xsd:element name="saleCondition" type="xsd:string" default="Normal"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Éléments de message -->
+      <xsd:element name="houseFeatures"    type="tns:HouseFeatures"/>
+      <xsd:element name="predictedPrice"   type="xsd:double"/>
+      <xsd:element name="statusReport"     type="xsd:string"/>
+      <xsd:element name="statsJson"        type="xsd:string"/>
+
+    </xsd:schema>
+  </types>
+
+  <!-- ════════════════════════════════════════════════════════
+       MESSAGES — Enveloppes SOAP d'entrée/sortie
+  ════════════════════════════════════════════════════════ -->
+
+  <!-- predictPrice -->
+  <message name="predictPriceRequest">
+    <part name="houseFeatures" element="tns:houseFeatures"/>
+  </message>
+  <message name="predictPriceResponse">
+    <part name="predictedPrice" element="tns:predictedPrice"/>
+  </message>
+
+  <!-- getStatus -->
+  <message name="getStatusRequest"/>
+  <message name="getStatusResponse">
+    <part name="statusReport" element="tns:statusReport"/>
+  </message>
+
+  <!-- getDatasetStats -->
+  <message name="getDatasetStatsRequest"/>
+  <message name="getDatasetStatsResponse">
+    <part name="statsJson" element="tns:statsJson"/>
+  </message>
+
+  <!-- ════════════════════════════════════════════════════════
+       PORT TYPE — Interface abstraite du service (opérations)
+  ════════════════════════════════════════════════════════ -->
+  <portType name="HousePriceService">
+
+    <operation name="predictPrice">
+      <documentation>Prédit le prix d'une maison en USD à partir de ses caractéristiques.</documentation>
+      <input  message="tns:predictPriceRequest"/>
+      <output message="tns:predictPriceResponse"/>
+    </operation>
+
+    <operation name="getStatus">
+      <documentation>Retourne le statut du service SOAP et du service REST Python.</documentation>
+      <input  message="tns:getStatusRequest"/>
+      <output message="tns:getStatusResponse"/>
+    </operation>
+
+    <operation name="getDatasetStats">
+      <documentation>Retourne les statistiques globales du dataset d'entraînement (min, max, moyenne).</documentation>
+      <input  message="tns:getDatasetStatsRequest"/>
+      <output message="tns:getDatasetStatsResponse"/>
+    </operation>
+
+  </portType>
+
+  <!-- ════════════════════════════════════════════════════════
+       BINDING — Protocole concret : SOAP 1.1 sur HTTP
+  ════════════════════════════════════════════════════════ -->
+  <binding name="HousePricePortBinding" type="tns:HousePriceService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="predictPrice">
+      <soap:operation soapAction="predictPrice"/>
+      <input>  <soap:body use="literal"/> </input>
+      <output> <soap:body use="literal"/> </output>
+    </operation>
+
+    <operation name="getStatus">
+      <soap:operation soapAction="getStatus"/>
+      <input>  <soap:body use="literal"/> </input>
+      <output> <soap:body use="literal"/> </output>
+    </operation>
+
+    <operation name="getDatasetStats">
+      <soap:operation soapAction="getDatasetStats"/>
+      <input>  <soap:body use="literal"/> </input>
+      <output> <soap:body use="literal"/> </output>
+    </operation>
+
+  </binding>
+
+  <!-- ════════════════════════════════════════════════════════
+       SERVICE — Adresse concrète du endpoint
+  ════════════════════════════════════════════════════════ -->
+  <service name="HousePriceService">
+    <port name="HousePricePort" binding="tns:HousePricePortBinding">
+      <soap:address location="http://localhost:7000/HousePriceService"/>
+    </port>
+  </service>
+
+</definitions>
+

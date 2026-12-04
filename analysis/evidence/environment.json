@@ -1,0 +1,13 @@
+{
+  "python_sources_parse": 7,
+  "training_rows": 1460,
+  "input_columns": 83,
+  "model_parameters": {
+    "_sklearn_version": "1.9.0",
+    "n_estimators": 510,
+    "max_depth": 30
+  },
+  "java": "JDK17 compilation of all 6 Java source files successful; dependency classes from existing shaded JAR",
+  "venv": "copied from unavailable Islem miniconda path",
+  "maven_in_path": false
+}

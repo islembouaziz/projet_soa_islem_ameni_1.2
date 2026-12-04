@@ -1,0 +1,56 @@
+[
+  {
+    "slide": 1,
+    "duration": 15,
+    "animation_steps": 0,
+    "svg": "slide-01.svg"
+  },
+  {
+    "slide": 2,
+    "duration": 30,
+    "animation_steps": 0,
+    "svg": "slide-02.svg"
+  },
+  {
+    "slide": 3,
+    "duration": 30,
+    "animation_steps": 0,
+    "svg": "slide-03.svg"
+  },
+  {
+    "slide": 4,
+    "duration": 90,
+    "animation_steps": 8,
+    "svg": "slide-04.svg"
+  },
+  {
+    "slide": 5,
+    "duration": 35,
+    "animation_steps": 0,
+    "svg": "slide-05.svg"
+  },
+  {
+    "slide": 6,
+    "duration": 40,
+    "animation_steps": 0,
+    "svg": "slide-06.svg"
+  },
+  {
+    "slide": 7,
+    "duration": 30,
+    "animation_steps": 0,
+    "svg": "slide-07.svg"
+  },
+  {
+    "slide": 8,
+    "duration": 25,
+    "animation_steps": 0,
+    "svg": "slide-08.svg"
+  },
+  {
+    "slide": 9,
+    "duration": 5,
+    "animation_steps": 0,
+    "svg": "slide-09.svg"
+  }
+]

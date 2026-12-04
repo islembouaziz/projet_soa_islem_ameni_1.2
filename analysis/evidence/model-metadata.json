@@ -1,0 +1,6 @@
+{
+  "n_estimators": 510,
+  "max_depth": 30,
+  "loaded_with_sklearn": "1.7.2",
+  "serialized_sklearn": "1.9.0"
+}

@@ -1,0 +1,97 @@
+services:
+  postgres-primary:
+    image: postgres:16
+    container_name: smarthome-pg-primary
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smarthome}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smarthome}
+      POSTGRES_DB: ${POSTGRES_DB:-smarthome}
+      POSTGRES_REPLICATION_PASSWORD: ${POSTGRES_REPLICATION_PASSWORD:-repl_password}
+      PGDATA: /var/lib/postgresql/data
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_replication_slots=10
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+    volumes:
+      - pg_primary_data_v2:/var/lib/postgresql/data
+      - ./postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./postgres/primary-init:/docker-entrypoint-initdb.d:ro
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smarthome} -d ${POSTGRES_DB:-smarthome}"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  postgres-replica:
+    image: postgres:16
+    container_name: smarthome-pg-replica
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smarthome}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smarthome}
+      POSTGRES_DB: ${POSTGRES_DB:-smarthome}
+      POSTGRES_REPLICATION_USER: repl_user
+      POSTGRES_REPLICATION_PASSWORD: ${POSTGRES_REPLICATION_PASSWORD:-repl_password}
+      PGDATA: /var/lib/postgresql/data
+      PGPASSFILE: /var/lib/postgresql/data/.pgpass
+    entrypoint: ["/bin/bash", "/usr/local/bin/start-replica.sh"]
+    volumes:
+      - pg_replica_data_v2:/var/lib/postgresql/data
+      - ./postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./postgres/start-replica.sh:/usr/local/bin/start-replica.sh:ro
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smarthome} -d ${POSTGRES_DB:-smarthome}"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+
+  smarthome-api:
+    build:
+      context: ..
+      dockerfile: smarthome/Dockerfile
+    container_name: smarthome-api
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${SMARTHOME_DATABASE_URL:-postgresql://${POSTGRES_USER:-smarthome}:${POSTGRES_PASSWORD:-smarthome}@postgres-primary:5432/${POSTGRES_DB:-smarthome}}
+      DATABASE_URL_REPLICA: ${SMARTHOME_DATABASE_URL_REPLICA:-postgresql://${POSTGRES_USER:-smarthome}:${POSTGRES_PASSWORD:-smarthome}@postgres-replica:5432/${POSTGRES_DB:-smarthome}}
+      ML_MODEL_PATH: /ml_models/model.pkl
+      ML_COLUMNS_PATH: /ml_models/columns.pkl
+      ML_TRAINING_DATA_PATH: /ml_models/training_data.pkl
+      SOAP_SERVICE_URL: http://host.docker.internal:7000/HousePriceService
+      SEED_ON_STARTUP: "true"
+      SECRET_KEY: ${SECRET_KEY:-smarthome-local-dev-secret-change-before-deployment}
+      DEBUG: "false"
+      UPLOAD_DIR: /app/uploads
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5500,http://127.0.0.1:5500}
+    volumes:
+      - ../api:/ml_models:ro
+      - smarthome_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  pg_primary_data_v2:
+  pg_replica_data_v2:
+  smarthome_uploads:

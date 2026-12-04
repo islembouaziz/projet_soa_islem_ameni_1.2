@@ -1,0 +1,7 @@
+com\houseiq\ws\HousePriceServiceImpl.class
+com\houseiq\ws\UDDIRegistry.class
+com\houseiq\ws\HousePriceClient.class
+com\houseiq\ws\UDDIRegistry$ServiceEntry.class
+com\houseiq\ws\HousePricePrediction.class
+com\houseiq\ws\HousePriceService.class
+com\houseiq\ws\HousePriceServer.class

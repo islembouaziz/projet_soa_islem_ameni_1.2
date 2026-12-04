@@ -1,0 +1,15 @@
+{
+  "slides": 9,
+  "duration_seconds": 300,
+  "native_animation_clicks": 8,
+  "animation_targets_valid": true,
+  "unique_timing_ids": true,
+  "slide_geometry_valid": true,
+  "xml_valid": true,
+  "fade_transitions": 9,
+  "speaker_notes": 9,
+  "svg_page_overflows": [],
+  "preview_errors": [],
+  "powerpoint_playback_checked": false,
+  "preview_method": "SVG counterparts rendered with Chromium; PowerPoint not installed"
+}

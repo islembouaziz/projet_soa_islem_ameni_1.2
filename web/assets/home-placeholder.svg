@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title">
+  <title id="title">Property photo unavailable</title>
+  <rect width="800" height="520" fill="#edf1e9"/>
+  <circle cx="654" cy="122" r="53" fill="#d8e7a8"/>
+  <path d="M0 390 174 278l140 93 142-133 186 144 158-98v236H0Z" fill="#dce7dc"/>
+  <path d="m210 286 190-154 190 154v180H210Z" fill="#fff" stroke="#cbd9ce" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m174 294 226-184 226 184-28 33-198-161-198 161Z" fill="#346f58"/>
+  <path d="M361 342h78v124h-78z" fill="#d8e7a8"/>
+  <path d="M252 337h64v64h-64zm232 0h64v64h-64z" fill="#edf1e9" stroke="#cbd9ce" stroke-width="7"/>
+  <text x="400" y="500" fill="#66736b" font-family="Arial,sans-serif" font-size="19" text-anchor="middle">No property photo available</text>
+</svg>

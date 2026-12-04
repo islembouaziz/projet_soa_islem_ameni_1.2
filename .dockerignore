@@ -1,0 +1,14 @@
+.git
+.venv/
+.tools-venv/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/node_modules/
+**/target/
+**/uploads/
+**/.env
+**/.env.*
+!**/.env.example
+api/*.pkl
+data/*.csv

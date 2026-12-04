@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <meta name="description" content="Find a home that fits your life. Browse real listings and get an AI price estimate from HomiQ." />
+  <title>HomiQ — Find your place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#/home" aria-label="HomiQ home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="m4 14 12-10 12 10v13a1 1 0 0 1-1 1h-8v-9h-6v9H5a1 1 0 0 1-1-1V14Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M11 12h10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">Homi<span>Q</span></span>
+      </a>
+      <button class="mobile-menu-button" type="button" data-action="menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/properties" data-nav="properties">Buy properties</a>
+        <a href="#/sell" data-nav="sell">Sell a home</a>
+        <a href="#/home#about" data-nav="about">About</a>
+      </nav>
+      <div class="header-actions" id="header-actions"></div>
+    </header>
+
+    <main id="app" tabindex="-1" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#/home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m4 14 12-10 12 10v13a1 1 0 0 1-1 1h-8v-9h-6v9H5a1 1 0 0 1-1-1V14Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M11 12h10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span>
+          <span class="brand-name">Homi<span>Q</span></span>
+        </a>
+        <p>A clearer way to find your next home.</p>
+        <div class="footer-links"><a href="#/properties">Browse homes</a><a href="#/sell">Sell with us</a><a href="#/home#about">About HomiQ</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> HomiQ</span><span>Home estimates are informational and are not appraisals.</span><button type="button" class="text-button" data-action="configure-api">API settings</button></div>
+    </footer>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

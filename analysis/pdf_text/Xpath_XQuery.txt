@@ -1,0 +1,846 @@
+
+=== PAGE PDF 1 ===
+XPATH
+
+=== PAGE PDF 2 ===
+Objectives
+■ XML Document = set of tags, hierarchically organized (tree 
+structure) 
+■ XML document exploitation = information access 
+■ Two methods for accessing information 
+■using string patterns 
+■by searching tags, attributes, ... 
+■ Examples: 
+■table of contents generation 
+■publication, … 
+■ XPath role: to access XML data from XML Documents
+2
+
+=== PAGE PDF 3 ===
+Principles
+■XPath interprets an XML document as being « an 
+abstract tree of nodes » 
+■XPath offers: 
+■a language allowing to address 7 different kinds of XML 
+objects (or nodes) of the abstract tree (root, element, 
+attribute, text, comments, PI, namespaces) 
+■a (extensible) set of functions (expressions language +« 
+mathematical » functions) 
+■XPath is not an XML vocabulary
+3
+
+=== PAGE PDF 4 ===
+Localization path
+■Access to an element of « the XML tree » by 
+making explicit its access path 
+■Two different kinds of localization 
+■relative: 1 to n steps gathered from the left to the 
+right and separated by the « / » character 
+■ example: child::div/child::para «in the given context, localize the 
+little children para for which the father is div » 
+■global: begins with the « / » character (the document 
+root) and possibly followed by a relative path 
+■Based on the definition of many localization axles
+4
+
+=== PAGE PDF 5 ===
+Localization axles
+5
+
+=== PAGE PDF 6 ===
+Localization steps
+■A localization step requires: 
+■a search axle (ex: child) 
+■a node test (ex: div, *, text()) 
+■{predicate} (position() = 1)
+6
+
+=== PAGE PDF 7 ===
+Abbreviated syntax
+■child may be omitted (default axle) 
+■Example: div/para ≡ child::div/child::para 
+■attribute may be replaced by @ 
+■Example: para[@type="warning"] 
+ ≡ child::para[attribute::type="warning"] 
+■// ≡ /descendant-or-self::node()/ 
+ Example: //para ≡ /descendant-or-self::node()/child::para 
+■//para[1] ≠ /descendant::para[1]  ERREUR 
+■. ≡ self::node() 
+■.. ≡ parent::node()
+7
+
+=== PAGE PDF 8 ===
+8
+Expressions de chemins (XPath)
+Selector Selected nodes 
+/ Document root 
+// Any sub-path  
+* Any element 
+name Element of tag name 
+@* Any attribute 
+@name Attribute of name name 
+text() Any text node 
+processing-instruction(‘name’) Processing instruction of given name 
+comment() Any comment node 
+node() Any node 
+id(‘value’) Element of id value 
+
+=== PAGE PDF 9 ===
+Expressions
+■ Basic: 
+■ reference to a variable: $nom_variable 
+■ litteral 
+■ function call 
+■ Call function: fonction_name(parameters) 
+■ Nodes set 
+■ | : nodes sets union 
+■ Boolean 
+■ true, false 
+■ or, and, =, !=, <, <=, >, >= 
+■ Numbers 
+■ represented using a floating point encoding (64bits) 
+■ +, -, div, mod 
+■ Strings
+9
+
+=== PAGE PDF 10 ===
+Basic functions (1/2)
+■ About nodes 
+■ number last() 
+■ number position() 
+■ number count(nodes*) 
+■ nodes* id(objet) ■ id("foo")/child::para[position()=5] 
+■ about strings 
+■ string string(object?) 
+■ string concat(string, string, string*) 
+■ string starts_with(string, string) 
+■ Boolean contains(string, string) 
+■ string substring-before(string, string) 
+■ string substring-after(string, string) 
+■ string substring(string, number, number?) 
+■ number string-length(string?)
+10
+
+=== PAGE PDF 11 ===
+Basic functions (2/2)
+■About Boolean ■ Boolean boolean(object) 
+■ Boolean not(Boolean) 
+■ Boolean true() 
+■ Boolean false() 
+■About numeric 
+■ number number(object?) 
+■ number sum(nodes*) 
+■ number floor(number) ex: floor(12.3) = 12, floor(-12.3)=-13 
+■ number ceiling(number) ex: ceiling(12.3) = 13, ceiling(-12.3) = -12 
+■ number round(number) ex: round(12.3) = 12, round (-12.3) = -12
+11
+
+=== PAGE PDF 12 ===
+Xquery (XML Query)
+
+=== PAGE PDF 13 ===
+XQuery
+■Query on one or more XML file to produce another 
+XML file 
+■is like SQL for databases 
+■is a language for finding and extracting elements 
+and attributes from XML documents 
+■is built on XPath expressions to express more 
+complex queries 
+■is supported by all the major database engines 
+(IBM, Oracle, Microsoft, etc.)
+13
+
+=== PAGE PDF 14 ===
+The Xquery processing Model
+14
+
+
+=== PAGE PDF 15 ===
+■ FOR-LET-WHERE-ORDERBY-RETURN  = FLWOR
+FOR/LET Clauses
+WHERE Clause
+ORDERBY/RETURN Clause
+List of tuples
+List of tuples
+Instance of XQuery data model
+FLWOR Expressions
+■ For: Iterates through a sequence, 
+bind variable to items 
+■ Let: binds a variable to a sequence 
+■ Where: eliminates items of the 
+iteration 
+■ Order by: reorders items of the 
+iteration 
+■ Return: constructs query results  
+15
+FORexpr|LETexpr)+WHEREclause? RETURNexpr
+
+=== PAGE PDF 16 ===
+FOR versus LET (1/3)
+■FOR $x IN list-expr   
+■Binds node variables ! iteration 
+■Binds $x in turn to each value in the list expression 
+■LET $x = list-expr   
+■Binds collection variables ! one value 
+■Binds $x to the entire list expression, 
+■Useful for common sub-expressions and for 
+aggregations.
+16
+
+=== PAGE PDF 17 ===
+FOR versus LET (2/3)
+■The for Clause 
+17
+Returns: 
+<test>1 2 3 4 5</test>
+Returns: 
+<test>1</test> 
+<test>2</test> 
+<test>3</test> 
+<test>4</test> 
+<test>5</test>
+The at keyword can be used to count the iteration
+let $x := (1 to 5) 
+return <test>{$x}</test>
+for $x in (1 to 5) 
+return <test>{$x}</test>
+for $x at $i in (1 to 5) 
+return <test>{$i}.{$x}</test>
+Returns: 
+<test>1.1</test> 
+<test>2. 2</test> 
+<test>3. 3</test> 
+<test>4. 4</test> 
+<test>5. 5</test>
+
+=== PAGE PDF 18 ===
+Example of XML Document (" bib.xml"
+<bib> 
+   <book year="1994"> 
+       <title>TCP/IP Illustrated</title>        
+ <author>    <last>Stevens</
+last><first>W.</first> 
+    </author> 
+       <publisher>Addison-Wesley</publisher> 
+       <price> 65.95</price> 
+   </book> 
+   <book year="1992"> 
+       <title>Advanced Programming in the Unix 
+environment</title>        
+ <author> 
+  <last>Stevens</last> 
+  <first>W.</first></author> 
+       <publisher>Addison-Wesley</publisher> 
+       <price>65.95</price> 
+   </book>
+18
+<book year="2000"> 
+       <title>Data on the Web</title>       
+      <author><last>Abiteboul</last> 
+  <first>Serge</first></author>        
+ <author> 
+  <last>Buneman</last> <first>Peter</first> 
+ </author>        
+ <author><last>Suciu</last><first>Dan</first> 
+ </author> 
+       <publisher>Morgan Kaufmann publishers</publisher> 
+       <price>39.95</price> 
+   </book> 
+   <book year="1999"> 
+       <title>The Economics of Technology and Content for 
+Digital TV</title> 
+       <editor> 
+              <last>Gerbarg</last><first>Darcy</first> 
+               <affiliation>CITI</affiliation> 
+       </editor> 
+           <publisher>Kluwer Academic Publishers</publisher> 
+       <price>129.95</price> 
+   </book> </bib>
+
+=== PAGE PDF 19 ===
+FOR versus LET (3/3)
+for $x in doc ("bib.xml")/bib/book 
+return<result> {$x} </result>
+Returns: 
+  <result> <book>...</book></result> 
+  <result> <book>...</book></result> 
+  <result> <book>...</book></result> 
+  ...
+let $x := doc("bib.xml")/bib/book 
+return <result> {$x} </result>
+Returns: 
+<result> <book>...</book> 
+               <book>...</book> 
+               <book>...</book> 
+                 ... 
+</result>
+FOR generates a list of bindings of 
+$x to each book element in the bib
+LET generates a single binding of 
+$x to the list of book elements in 
+the bib
+19
+The doc() function is used to open the " bib.xml "
+XQuery comments delimited by (: and :)
+
+=== PAGE PDF 20 ===
+Return clause (1/3)
+■ Every XQuery FLWOR expression has a return clause, and 
+it always comes last  
+■ It defines the items that are included in the result 
+■ Single expression only  
+■ Can combine multiple expression into a sequence
+20
+… 
+return <a>{$i}</a> 
+ <b>{$j}</b>   
+… 
+return (<a>{$i}</a>, 
+ <b>{$j}</b>)   
+
+=== PAGE PDF 21 ===
+Return clause (2/3)
+■Wrap each name in a "li" element 
+■Eliminate the name elements
+<ul> 
+{ 
+    for $x in doc ("bib.xml")/bib/book 
+    return <li> {$x/title} </li> 
+} 
+</ul>
+21
+Returns: 
+- <ul> 
+- <li> 
+  <title>TCP/IP Illustrated</title>  
+  </li> 
+- <li> 
+  <title>Advanced Programming in the Unix environment</
+title>  
+  </li> 
+- <li> 
+  <title>Data on the Web</title>  
+  </li> 
+- <li> 
+  <title>The Economics of Technology and Content for Digital 
+TV</title>  
+  </li> 
+  </ul>
+<ul> 
+{ 
+    for $x in doc ("bib.xml")/bib/book 
+    return <li> {data($x/title) } </li> 
+} 
+</ul>
+Returns: <ul> 
+  <li>TCP/IP Illustrated</li>  
+  <li>Advanced Programming in the Unix environment</li>  
+  <li>Data on the Web</li>  
+  <li>The Economics of Technology and Content for Digital 
+TV</li>  
+  </ul>
+Binding 
+variables
+Referencing 
+variables
+
+=== PAGE PDF 22 ===
+Return clause (3/3)
+■ Use a number in the predicate to indicate the position of the child 
+■ The 3th title child of book 
+■ Using the position of the node in the current sequence 
+■ The first two title children of book
+<ul> 
+{ 
+    for $x in doc ("bib.xml")/bib/book[3] 
+    return <li> {$x/title} </li> 
+} 
+</ul>
+22
+Returns: 
+<ul> 
+- <li> 
+  <title>Data on the Web</title>  
+  </li> 
+  </ul>
+<ul> 
+{ 
+    for $x in doc ("bib.xml")/bib/
+book[position()<3] 
+    return <li> {$x/title} </li> 
+} 
+</ul>
+Returns: 
+- <ul> 
+- <li> 
+  <title>TCP/IP Illustrated</title>  
+  </li> 
+- <li> 
+  <title>Advanced Programming in the Unix environment</title>  
+  </li> 
+  </ul>
+
+=== PAGE PDF 23 ===
+Where clause (1/2)
+■performs a very similar function to the WHERE 
+clause in a SQL select statement 
+■Used to filter results 
+■Can contain many subexpressions 
+■Evaluates to a boolean value 
+■Effective boolean value is used 
+■If true, return clause is evaluated
+23
+
+=== PAGE PDF 24 ===
+Where clause (2/2)
+Find all book titles published after 1995:
+for $x in doc("bib.xml")/bib/book 
+where $x/@year > 1995 
+return { $x/title }
+Result: 
+   <title>Data on the Web</title> 
+ <title>The Economics of Technology and Content for Digital TV</title>
+24
+
+=== PAGE PDF 25 ===
+Order by clause
+■ Only way to sort results in XQuery  
+■ Use order by before return clause 
+■ Orber by 
+■ Atomic values, or 
+■ Nodes that contain individual atomic values 
+■ Can specify multiple values to sort on
+25
+<ul> 
+{ 
+   for $x in doc ("bib.xml")/bib/book 
+   order by $x/@year 
+   return <li> {$x/title} </li> 
+} 
+</ul>
+
+=== PAGE PDF 26 ===
+XQuery : distinct-values
+■function that eliminates duplicates (after converting inputs to atomic values) 
+■ For each author of a book by Addison-Wesley, list all books they have published:
+for $a in distinct-values(doc("bib.xml") /bib/book[publisher="Addison-
+Wesley"]/author) 
+return <result> 
+                    {$a} 
+                </result>
+26
+Returns: 
+ <result>StevensW.</result>
+
+=== PAGE PDF 27 ===
+Quantified expressions
+■To determine whether some or all items in a sequence 
+meet a criteria 
+■Evaluates to a boolean value 
+■Use every or some with satisfies 
+■      
+every $price in doc("bib.xml")//book/price 
+satisfies $price > 40
+27
+Returns: 
+ false
+some $price in doc("bib.xml")//book/price 
+satisfies $price > 40 Returns: 
+ true
+
+=== PAGE PDF 28 ===
+Aggregating
+■Make summary calculations on grouped data 
+■Useful functions ■ Sum 
+■ Avg 
+■ Max 
+■ Min 
+■ Count 
+■ Example : books whose price is larger than average:
+28
+LET $a:=avg(doc("bib.xml")/bib/book/price) 
+FOR $b in doc("bib.xml")/bib/book 
+WHERE $b/price > $a 
+RETURN $b Returns: 
+  <title>The Economics of Technology and 
+Content for Digital TV</title>
+
+=== PAGE PDF 29 ===
+XQuery : Joins (1/5)
+■Combining two or more input documents into one 
+result set 
+■Another use for multiple for clauses
+29
+
+=== PAGE PDF 30 ===
+Example of XML Document ("reviews.xml"
+<reviews> 
+   <entry> 
+       <title>Data on the Web</title> 
+       <price>34.95</price> 
+       <review> 
+              A very good discussion of semi-structured 
+database 
+              systems and XML. 
+       </review> 
+   </entry> 
+   <entry> 
+       <title>Advanced Programming in the Unix 
+environment</title> 
+       <price>65.95</price> 
+       <review> 
+              A clear and detailed discussion of UNIX 
+programming. 
+       </review> 
+   </entry>
+30
+ <entry> 
+       <title>TCP/IP Illustrated</title> 
+       <price>65.95</price> 
+       <review> 
+              One of the best books on TCP/IP. 
+       </review> 
+   </entry> 
+</reviews>
+
+=== PAGE PDF 31 ===
+XQuery : Joins (2/5)
+■For each book found at both bn.com and 
+amazon.com, list the title of the book and its price 
+from each source (1/2)
+<books-with-prices> 
+  { 
+    for $b in doc("bib.xml")//book, 
+        $a in doc ("reviews.xml")//entry 
+    where $b/title = $a/title 
+    return 
+        <book-with-prices> 
+            { $b/title } 
+            <price-amazon>{ $a/price }</price-amazon> 
+            <price-bn>{ $b/price }</price-bn> 
+        </book-with-prices> 
+  } 
+</books-with-prices>
+31
+
+=== PAGE PDF 32 ===
+XQuery : Joins (3/5)
+■Returns (2/2)
+32
+ - <books-with-prices> 
+- <book-with-prices> 
+  <title>TCP/IP Illustrated</title>  
+- <price-amazon> 
+  <price>65.95</price>  
+  </price-amazon> 
+- <price-bn> 
+  <price>65.95</price>  
+  </price-bn> 
+  </book-with-prices> 
+- <book-with-prices> 
+  <title>Advanced Programming in the Unix 
+environment</title>  
+- <price-amazon> 
+  <price>65.95</price>  
+  </price-amazon> 
+- <price-bn> 
+  <price>65.95</price>  
+  </price-bn> 
+  </book-with-prices>
+ - <book-with-prices> 
+  <title>Data on the Web</title>  
+- <price-amazon> 
+  <price>34.95</price>  
+  </price-amazon> 
+- <price-bn> 
+  <price>39.95</price>  
+  </price-bn> 
+  </book-with-prices> 
+  </books-with-prices> 
+
+=== PAGE PDF 33 ===
+XQuery : Joins (4/5)
+■For each author in the bibliography, list the 
+author's name and the titles of all books by that 
+author, grouped inside a "result" element (1/2)
+<results> 
+{ 
+ for $a in distinct-values(doc("bib.xml")//author/last) 
+ return <result> 
+  <author>{$a}</author> 
+  { 
+   for $b in doc("bib.xml")/bib/book 
+   where $b/author/last=$a 
+     return $b/title 
+                    } 
+               </result>             
+} 
+</results>
+33
+
+=== PAGE PDF 34 ===
+XQuery : Joins (5/5)
+■Returns (2/2)
+34
+- <results> 
+- <result> 
+  <author>Stevens</author>  
+  <title>TCP/IP Illustrated</title>  
+  <title>Advanced Programming in the Unix environment</title>  
+  </result> 
+- <result> 
+  <author>Abiteboul</author>  
+  <title>Data on the Web</title>  
+  </result> 
+- <result> 
+  <author>Buneman</author>  
+  <title>Data on the Web</title>  
+  </result> 
+- <result> 
+  <author>Suciu</author>  
+  <title>Data on the Web</title>  
+  </result> 
+  </results>
+
+=== PAGE PDF 35 ===
+Qualified Names
+■ Names in XQuery queries are namespace qualified : 
+■ Elements and attributes 
+■ From input documents, newly constructed elements 
+■ Functions 
+■ Types 
+■ Variables 
+■ Certain namespace prefixes are predeclared by XQuery and bound to 
+fixed namespace URIs
+35
+PrefixNamespace Uses
+xml http://www.w3.org/XML/1998/namespace XML attributes such as xml:lang and 
+xml:space
+xs http://www.w3.org/2001/XMLSchema XML Schema built-in types
+xsi http://www.w3.org/2001/XMLSchema-instance XML Schema instance attributes such 
+as xsi:type and xsi:nil
+fn  http://www.w3.org/2005/xpath-functions All built-in functions
+local http://www.w3.org/2005/xquery-local-functions Locally declared functions that are 
+not in a specific namespace
+
+=== PAGE PDF 36 ===
+A Example «biblio.xml » with a Namespace
+<biblio xmlns:bib="http ://amazon.com/bib"> 
+   <bib:book year="1994"> 
+       <bib:title>TCP/IP Illustrated</bib:title>        
+ <bib:author>    
+  <bib:last>Stevens</bib:last> 
+  <bib:first>W.</bib:first> 
+    </bib:author> 
+       <bib:publisher>Addison-Wesley</bib:publisher> 
+       <bib:price> 65.95</bib:price> 
+   </bib:book> 
+   <bib:book year="1992"> 
+       <bib:title>Advanced Programming in the Unix 
+environment</bib:title>        
+ <bib:author> 
+  <bib:last>Stevens</bib:last> 
+  <bib:first>W.</bib:first></bib:author> 
+       <bib:publisher>Addison-Wesley</bib:publisher> 
+       <bib:price>65.95</bib:price> 
+   </bib:book>
+36
+<bib:book year="2000"> 
+       <bib:title>Data on the Web</bib:title>       
+      <bib:author><bib:last>Abiteboul</bib:last> 
+  <bib:first>Serge</bib:first></bib:author>        
+ <bib:author> 
+  <bib:last>Buneman</bib:last> <bib:first>Peter</
+bib:first> 
+ </bib:author>        
+ <bib:author><bib:last>Suciu</bib:last><bib:first>Dan</bib:first> 
+ </bib:author> 
+       <bib:publisher>Morgan Kaufmann publishers</bib:publisher> 
+       <bib:price>39.95</bib:price> 
+   </bib:book> 
+   <bib:book year="1999"> 
+       <bib:title>The Economics of Technology and Content for Digital TV</
+bib:title> 
+       <bib:editor>              <bib:last>Gerbarg</bib:last><bib:first>Darcy</
+bib:first> 
+               <bib:affiliation>CITI</bib:affiliation> 
+       </bib:editor> 
+           <bib:publisher>Kluwer Academic Publishers</bib:publisher> 
+       <bib:price>129.95</bib:price> 
+   </bib:book> 
+ </library:biblio>
+
+=== PAGE PDF 37 ===
+Declaring Namespaces in Queries
+■ 2 ways : 
+■ In the query prolog 
+  
+■ In a direct element constructor
+37
+declare namespace bib="http://amazon.com/bib" ; 
+<result>{   
+ for $a in doc("biblio.xml")//book 
+ return $a/bib:author  
+} </result>
+<result xmlns:bib=http://amazon.com/bib>{ 
+    for $a in doc("biblio.xml")//book 
+ return $a/bib:author 
+} </result> 
+Example
+Example
+
+=== PAGE PDF 38 ===
+Functions
+■Built-in functions 
+■Over 100 functions built into Xquery 
+■Names do not need to be prefixed when called 
+■User-defined functions 
+■Defined in the query or in a separate module 
+■Names must be prefixed
+38
+
+=== PAGE PDF 39 ===
+Buit-in Functions (1/2) 
+■String-related 
+■Substring, contains, matches, concat, normalize-space, 
+tokenize 
+■Date-related 
+■Current-date, month-from-date, adjust-time-to-timezone 
+■Number-related 
+■Round, avg, sum, ceilling 
+■Sequence-related 
+■Index-of, insert-before, reverse, subsequence, distinct-
+values
+39
+
+=== PAGE PDF 40 ===
+Buit-in Functions (2/2) 
+■Node-related 
+■Data, empty, exists, id, idref 
+■Name-related 
+■Local-name, in-scope-prefixes, Qname, resolve-QName 
+■Error handling and trapping 
+■Error, trace, exactly-one 
+■Document-and URI-related 
+■Collection, doc, root, base-uri
+40
+
+=== PAGE PDF 41 ===
+Defining your own Function
+■Can be defined either 
+■In the prolog 
+■In a separate module 
+■Use declare function keywords 
+■Followed by signature 
+■Followed by body of function in curly braces
+41
+
+=== PAGE PDF 42 ===
+Function signatures
+■ Every function has one or more signatures 
+■ Defines name, parameters and return type 
+■ Syntaxe 
+■ A type should always be specified for every parameter and the return type 
+■ Some function have more than one signature 
+■ Each signature must specify a different number of parameters
+42
+substring ($sourceString as xs:string?,   
+                 $startingLoc as xs:double) as xs:string
+Function name
+declare function name-function($operand1 as 
+xs:string, $operand2 as xs:string?) as element()* 
+{… 
+};
+Parameter name Parameter type return type
+
+=== PAGE PDF 43 ===
+Squence types
+■ Parameter types and return types are expressed as 
+sequence types 
+■ Most common are simple type names 
+■ e.g. xs:string, xs:integer, xs:double 
+■ Argument must be an atomic value of that type 
+■ Other sequence types 
+■ Item(), node(), element(), attribute() 
+■Occurrence indicators indicate how many items are 
+allowed :  
+■ ?       0 or 1 items 
+■ *   0, 1 or many items 
+■ +    1 or many items 
+■ No indicators  one and only item
+43
+
+=== PAGE PDF 44 ===
+Function calls
+■ An argument can be any sigle expression 
+■ An agument may be required to have a certain type 
+■ Generally, function calls appear where any expression may 
+appear, for exemple 
+■ In a let clause 
+■ In a newly constructed element 
+■ In the predicate of a path expression
+44
+substring ($title, 2,5)
+List of arguments
+Function name
+let $tit= substring ($title, 2,5)
+<title>{substring ($title, 2,5)} </title>
+doc("bib.xml" )/bib/book[substring (title, 
+2,5)="ata o"} </title>
+
+=== PAGE PDF 45 ===
+User-defined function : example
+declare function local:getTitle ($x as xs:string) as element()*  { 
+     <result> 
+ <author>{$x}</author> 
+ { 
+  for $b in doc("bib.xml")/bib/book 
+  where $b/author/last=$x 
+  return $b/title 
+          } 
+      </result>   
+}; 
+<results> 
+{ 
+ for $a in distinct-values(doc("bib.xml")//author/last) 
+ return  local:getTitle($a) 
+} 
+</results>
+45
+
+=== PAGE PDF 46 ===
+Conditional Expressions: If-Then-Else
+■The if-then-else class of expressions should have 
+one of the following forms: 
+■Example 
+46
+if (condition) then 
+… 
+else 
+…
+if (condition) then 
+… 
+else if (condition) then 
+… 
+else 
+…
+for $h in doc(“bib.xml") /bib 
+return  
+       <result>  
+ $h/title,  
+ if $h/@type = "Journal" then $h/editor  
+ else $h/author  
+         </result >
+
+=== PAGE PDF 47 ===
+XQuery vs XSLT
+■XSLT is a procedural language, good at 
+transforming XML documents 
+■XQuery is a declarative language, good at 
+efficiently retrieving some content from large 
+(collections of) documents
+47
+
+=== PAGE PDF 48 ===
+48

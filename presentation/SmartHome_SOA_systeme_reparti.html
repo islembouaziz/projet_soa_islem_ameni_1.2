@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="Présentation courte et animée de l’architecture distribuée SmartHome : XML, SOAP, REST, PostgreSQL, interface et service intelligent.">
+  <title>SmartHome — une architecture répartie</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101b2a;
+      --panel: #172639;
+      --panel-2: #1d3045;
+      --ink: #f3f6f3;
+      --muted: #a9bac8;
+      --line: #344a5c;
+      --teal: #54d6c4;
+      --blue: #8bc8ff;
+      --gold: #ffc879;
+      --coral: #ff927b;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: -.015em;
+    }
+    button { color: inherit; font: inherit; }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .deck { position: relative; width: 100%; height: 100%; isolation: isolate; }
+    .deck::before, .deck::after {
+      content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+      filter: blur(1px); opacity: .16;
+    }
+    .deck::before { width: 42vw; height: 42vw; min-width: 340px; min-height: 340px; top: -24vw; right: -8vw; background: radial-gradient(circle, #35c8bc 0, transparent 67%); }
+    .deck::after { width: 38vw; height: 38vw; min-width: 300px; min-height: 300px; bottom: -26vw; left: -10vw; background: radial-gradient(circle, #568ef0 0, transparent 68%); }
+    .topbar { position: absolute; z-index: 4; inset: 0 0 auto; height: 68px; padding: 0 5.4vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff12; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-size: 14px; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark { width: 27px; height: 27px; border-radius: 9px; display: grid; place-items: center; color: #0e202c; background: var(--teal); font-size: 14px; font-weight: 900; }
+    .eyebrow { color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .viewport { position: absolute; inset: 68px 0 76px; display: grid; place-items: center; padding: 24px 5.4vw; }
+    .slide { display: none; width: min(100%, 1320px); height: 100%; max-height: 760px; position: relative; animation: slide-in .48s cubic-bezier(.2,.7,.2,1) both; }
+    .slide.active { display: flex; flex-direction: column; }
+    @keyframes slide-in { from { opacity: 0; transform: translateY(12px) scale(.993); } to { opacity: 1; transform: none; } }
+    .slide-head { margin-bottom: clamp(22px, 3.5vh, 36px); }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .kicker::before { content: ""; width: 21px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin-top: 21px; max-width: 840px; font-size: clamp(43px, 6.4vw, 88px); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    h2 { margin-top: 13px; font-size: clamp(33px, 4.2vw, 57px); line-height: 1.02; letter-spacing: -.052em; font-weight: 730; }
+    .lead { max-width: 820px; margin-top: 20px; color: var(--muted); font-size: clamp(16px, 1.75vw, 21px); line-height: 1.55; }
+    .title-slide { justify-content: center; }
+    .title-slide .title-copy { position: relative; z-index: 1; width: 67%; }
+    .title-slide h1 em { color: var(--teal); font-style: normal; }
+    .title-tag { display: inline-flex; align-items: center; gap: 9px; margin-top: 31px; padding: 10px 14px; border: 1px solid #ffffff20; border-radius: 999px; color: #c8d5dd; font-size: 13px; }
+    .title-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 16px #ffc87990; }
+    .orbit { position: absolute; width: min(35vw, 440px); aspect-ratio: 1; right: 1%; top: 50%; transform: translateY(-49%); border: 1px solid #ffffff12; border-radius: 50%; display: grid; place-items: center; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid #ffffff12; border-radius: 50%; }
+    .orbit::before { inset: 12%; } .orbit::after { inset: 27%; }
+    .orbit-core { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 30px; color: var(--bg); background: var(--teal); box-shadow: 0 0 70px #54d6c455; font-size: 20px; font-weight: 850; transform: rotate(-8deg); }
+    .orbit-node { position: absolute; z-index: 1; width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid #ffffff22; border-radius: 17px; background: #1d3045; color: var(--ink); font-size: 12px; font-weight: 800; box-shadow: 0 8px 25px #0003; animation: float 4s ease-in-out infinite; }
+    .orbit-node:nth-child(2) { top: 7%; left: 44%; color: var(--blue); animation-delay: -.9s; }
+    .orbit-node:nth-child(3) { right: 5%; top: 47%; color: var(--gold); animation-delay: -1.7s; }
+    .orbit-node:nth-child(4) { bottom: 9%; left: 45%; color: var(--coral); animation-delay: -2.4s; }
+    .orbit-node:nth-child(1) { left: 4%; top: 46%; color: var(--teal); animation-delay: -.4s; }
+    @keyframes float { 50% { margin-top: -8px; } }
+    .architecture { position: relative; flex: 1; min-height: 270px; display: grid; grid-template-columns: 1.1fr .9fr 1.15fr; grid-template-rows: 1fr .72fr; gap: 17px; align-items: stretch; }
+    .node { position: relative; z-index: 1; min-width: 0; padding: clamp(16px, 2.1vw, 25px); border: 1px solid #ffffff16; border-radius: var(--radius); background: linear-gradient(145deg, #1b2c40, #152437); box-shadow: 0 14px 40px #00000018; opacity: 0; transform: translateY(10px); }
+    .node.show { animation: reveal .55s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes reveal { to { opacity: 1; transform: none; } }
+    .node h3 { margin-top: 15px; font-size: clamp(17px, 1.8vw, 23px); letter-spacing: -.035em; }
+    .node p { margin-top: 8px; color: var(--muted); font-size: clamp(12px, 1.25vw, 15px); line-height: 1.45; }
+    .node-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; font-size: 16px; font-weight: 850; }
+    .node.interface { grid-column: 1; grid-row: 1; }
+    .node.api { grid-column: 2; grid-row: 1; border-color: #54d6c45c; }
+    .node.data { grid-column: 3; grid-row: 1; }
+    .node.intelligence { grid-column: 2; grid-row: 2; }
+    .node.soap { grid-column: 3; grid-row: 2; }
+    .interface .node-icon { color: var(--blue); background: #8bc8ff18; }
+    .api .node-icon { color: var(--teal); background: #54d6c418; }
+    .data .node-icon { color: var(--gold); background: #ffc87918; }
+    .intelligence .node-icon { color: var(--coral); background: #ff927b18; }
+    .soap .node-icon { color: #c3a8ff; background: #b397ff18; }
+    .connector { position: absolute; z-index: 0; height: 1px; background: linear-gradient(90deg, #54d6c400, #54d6c4aa, #54d6c400); opacity: 0; transform: scaleX(.6); transform-origin: left; transition: opacity .4s, transform .5s; }
+    .connector.show { opacity: .9; transform: scaleX(1); }
+    .c-ui-api { left: 29%; top: 26%; width: 9%; }
+    .c-api-db { left: 61%; top: 26%; width: 10%; }
+    .c-api-ai { left: 52%; top: 49%; width: 1px; height: 22%; background: linear-gradient(#54d6c4aa, #ff927baa); }
+    .c-api-soap { left: 62%; top: 69%; width: 10%; background: linear-gradient(90deg,#54d6c466,#b397ffaa); }
+    .protocol { position: absolute; z-index: 2; padding: 5px 8px; border: 1px solid #ffffff17; border-radius: 999px; color: #dce7e8; background: #132235; font-size: 10px; font-weight: 700; letter-spacing: .03em; opacity: 0; transition: opacity .35s .12s; }
+    .protocol.show { opacity: 1; }
+    .p-rest { left: 28.5%; top: 18%; } .p-sql { left: 63%; top: 18%; } .p-model { left: 53%; top: 55%; } .p-soap { left: 64%; top: 62%; }
+    .architecture-hint { margin-top: 16px; color: var(--muted); font-size: 13px; }
+    .architecture-hint b { color: var(--teal); }
+    .journey { display: grid; grid-template-columns: 1fr 34px 1.18fr 34px 1fr 34px 1fr; align-items: center; gap: 9px; margin-top: 15px; }
+    .journey-card { min-height: 175px; padding: 20px 18px; border: 1px solid #ffffff16; border-radius: 17px; background: #17283b; opacity: 0; transform: translateY(10px); }
+    .journey-card.show { animation: reveal .5s forwards; }
+    .journey-card .step-no { color: var(--teal); font-size: 11px; font-weight: 850; letter-spacing: .13em; }
+    .journey-card h3 { margin-top: 17px; font-size: clamp(16px, 1.7vw, 21px); }
+    .journey-card p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .journey-card .mini { display: inline-flex; margin-top: 13px; padding: 5px 8px; border-radius: 6px; background: #ffffff0b; color: var(--blue); font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .arrow { text-align: center; color: var(--teal); font-size: 22px; opacity: 0; transition: opacity .25s; }
+    .arrow.show { opacity: 1; }
+    .result-band { margin-top: 18px; display: flex; align-items: center; gap: 15px; padding: 15px 18px; border: 1px solid #54d6c433; border-radius: 14px; color: #dce7e8; background: #54d6c40c; opacity: 0; transform: translateY(8px); }
+    .result-band.show { animation: reveal .5s forwards; }
+    .result-band strong { color: var(--teal); font-size: 13px; white-space: nowrap; }
+    .result-band span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .protocol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+    .protocol-card { padding: clamp(20px, 3vw, 34px); border: 1px solid #ffffff18; border-radius: 20px; background: linear-gradient(150deg, #1b2c40, #152437); opacity: 0; transform: translateY(12px); }
+    .protocol-card.show { animation: reveal .55s forwards; }
+    .protocol-card.soap-card { border-color: #b397ff3d; }
+    .protocol-card.rest-card { border-color: #54d6c43d; }
+    .protocol-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .protocol-title h3 { font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -.04em; }
+    .badge { padding: 7px 10px; border: 1px solid #ffffff18; border-radius: 999px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .protocol-card ul { list-style: none; display: grid; gap: 12px; margin: 23px 0; padding: 0; }
+    .protocol-card li { display: flex; gap: 11px; color: #c3d0d9; font-size: 14px; line-height: 1.45; }
+    .protocol-card li::before { content: "•"; color: var(--teal); font-size: 18px; line-height: 1; }
+    .soap-card li::before { color: #c3a8ff; }
+    pre { overflow: hidden; margin: 0; padding: 16px; border: 1px solid #ffffff13; border-radius: 13px; background: #0d1724; color: #bdcbd4; font: clamp(10px, 1.05vw, 13px)/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .xml { color: #c3a8ff; } .json { color: var(--teal); }
+    .closing { display: grid; grid-template-columns: 1fr 1.1fr; gap: 45px; align-items: center; flex: 1; }
+    .takeaways { display: grid; gap: 12px; }
+    .takeaway { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 18px; border: 1px solid #ffffff16; border-radius: 15px; background: #17283b; opacity: 0; transform: translateY(9px); }
+    .takeaway.show { animation: reveal .48s forwards; }
+    .takeaway .num { color: var(--teal); font-size: 14px; font-weight: 850; }
+    .takeaway h3 { font-size: 17px; }
+    .takeaway p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .quote { padding: 33px; border-left: 2px solid var(--teal); color: #d9e4e8; font-size: clamp(20px, 2.5vw, 32px); line-height: 1.35; letter-spacing: -.035em; }
+    .quote b { color: var(--teal); font-weight: 680; }
+    .closing-note { margin-top: 18px; color: var(--muted); font-size: 13px; }
+    .bottombar { position: absolute; z-index: 5; inset: auto 0 0; height: 76px; padding: 0 5.4vw; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-top: 1px solid #ffffff12; background: #101b2acc; backdrop-filter: blur(12px); }
+    .progress-copy { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .progress-track { width: 130px; height: 3px; margin-top: 9px; overflow: hidden; border-radius: 5px; background: #ffffff1b; }
+    .progress-track span { display: block; width: 20%; height: 100%; background: var(--teal); transition: width .4s ease; }
+    .controls { display: flex; align-items: center; gap: 10px; }
+    .control { min-width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #ffffff20; border-radius: 12px; background: #172639; cursor: pointer; transition: background .2s, border .2s, transform .2s; }
+    .control:hover { border-color: #54d6c46a; background: #1b3044; transform: translateY(-1px); }
+    .control.primary { width: 48px; color: var(--bg); background: var(--teal); border-color: var(--teal); font-size: 20px; }
+    .control.text { display: flex; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 12px; }
+    .keyhint { justify-self: end; color: #7f92a2; font-size: 11px; }
+    .notes-toggle { border: 0; border-bottom: 1px dashed #8ca4b4; padding: 0 0 2px; color: #b9c8d1; background: transparent; cursor: pointer; font-size: 11px; }
+    .notes { position: absolute; z-index: 7; right: 5.4vw; bottom: 88px; width: min(420px, 88vw); padding: 20px 22px; border: 1px solid #ffffff20; border-radius: 15px; background: #1b2c40; box-shadow: 0 20px 60px #0008; color: #d7e1e5; font-size: 14px; line-height: 1.6; display: none; }
+    .notes.open { display: block; animation: reveal .2s forwards; }
+    .notes strong { display: block; margin-bottom: 8px; color: var(--teal); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .toast { position: absolute; z-index: 8; top: 82px; left: 50%; transform: translateX(-50%); padding: 8px 13px; border: 1px solid #ffffff20; border-radius: 99px; color: #d8e5e7; background: #1b2c40; font-size: 11px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    @media (max-width: 820px) {
+      .topbar { height: 58px; padding-inline: 20px; } .viewport { inset: 58px 0 70px; padding: 20px; }
+      .slide { max-height: none; } .bottombar { height: 70px; padding-inline: 20px; grid-template-columns: 1fr auto; }
+      .keyhint { display: none; } .orbit { right: -11%; width: 38vw; opacity: .65; } .title-slide .title-copy { width: 80%; }
+      .architecture { gap: 9px; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
+      .node { padding: 14px; } .node h3 { margin-top: 9px; } .node p { margin-top: 4px; }
+      .node.interface { grid-column: 1; grid-row: 1; } .node.api { grid-column: 2; grid-row: 1; }
+      .node.data { grid-column: 1; grid-row: 2; } .node.intelligence { grid-column: 2; grid-row: 2; }
+      .node.soap { grid-column: 1 / span 2; grid-row: 3; }
+      .connector, .protocol { display: none; }
+      .journey { grid-template-columns: 1fr; gap: 7px; overflow-y: auto; padding-bottom: 5px; }
+      .journey-card { min-height: auto; padding: 14px 16px; } .journey-card h3 { margin-top: 6px; }
+      .journey-card p { margin-top: 4px; } .journey-card .mini { margin-top: 7px; }
+      .arrow { transform: rotate(90deg); height: 9px; line-height: 9px; }
+      .result-band { margin-top: 10px; padding: 11px 13px; }
+      .protocol-grid { overflow-y: auto; grid-template-columns: 1fr; gap: 11px; }
+      .protocol-card { padding: 17px; } .protocol-card ul { gap: 7px; margin: 13px 0; }
+      .protocol-card li { font-size: 12px; } pre { padding: 10px; }
+      .closing { grid-template-columns: 1fr; gap: 12px; align-content: start; overflow-y: auto; }
+      .quote { padding: 6px 0 6px 17px; font-size: 19px; } .takeaway { padding: 13px; }
+      .takeaway h3 { font-size: 15px; } .takeaway p { font-size: 12px; }
+      .progress-track { width: 76px; } .control { min-width: 38px; height: 38px; } .control.primary { width: 42px; }
+      .control.text { padding: 0 9px; } .notes { bottom: 80px; right: 20px; }
+    }
+    @media (max-width: 480px) {
+      .eyebrow { display: none; } .title-slide .title-copy { width: 100%; } .orbit { right: -33%; top: 35%; opacity: .32; }
+      h1 { font-size: clamp(43px, 14vw, 65px); } h2 { font-size: clamp(31px, 9vw, 43px); }
+      .slide-head { margin-bottom: 15px; } .lead { margin-top: 12px; font-size: 15px; }
+      .architecture { min-height: 0; } .node-icon { width: 29px; height: 29px; border-radius: 9px; }
+      .node h3 { font-size: 15px; } .node p { font-size: 11px; }
+      .progress-copy { font-size: 11px; } .progress-track { width: 54px; }
+      .controls { gap: 6px; } .control.text { gap: 4px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      body { overflow: visible; background: #101b2a; print-color-adjust: exact; }
+      .topbar, .bottombar, .notes, .toast { display: none !important; }
+      .viewport { position: static; display: block; padding: 0; }
+      .slide, .slide.active { display: flex !important; width: 100vw; height: 56.25vw; max-height: none; page-break-after: always; padding: 5vw; animation: none; }
+      .node, .journey-card, .arrow, .result-band, .protocol-card, .takeaway, .connector, .protocol { opacity: 1 !important; transform: none !important; }
+      .connector, .protocol { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="Diaporama SmartHome">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">S</span><span>SMART<span style="color:var(--teal)">HOME</span></span></div>
+      <div class="eyebrow">Architecture · SOA · Systèmes répartis</div>
+    </header>
+
+    <div class="viewport">
+      <section class="slide title-slide active" data-title="Du navigateur aux services intelligents" data-note="SmartHome est une plateforme immobilière qui relie une interface web à plusieurs services. En quelques étapes, on va suivre le trajet d’une demande et voir le rôle de REST, de la base PostgreSQL, du modèle intelligent et de SOAP/XML.">
+        <div class="title-copy">
+          <div class="kicker">Présentation express · 3 minutes</div>
+          <h1>Du navigateur<br>aux services<br><em>intelligents.</em></h1>
+          <p class="lead">Comment SmartHome relie son interface, ses données et son modèle d’estimation dans une architecture répartie.</p>
+          <div class="title-tag"><i></i> XML · SOAP · REST · PostgreSQL · IA</div>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <span class="orbit-node">WEB</span><span class="orbit-node">API</span><span class="orbit-node">DB</span><span class="orbit-node">IA</span>
+          <div class="orbit-core">SOA</div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Un système réparti, plusieurs rôles" data-note="Un système réparti découpe l’application en composants qui collaborent par des interfaces réseau. Ici, le navigateur utilise l’API REST SmartHome. L’API accède à PostgreSQL et contient le module de prédiction ainsi que la passerelle SOAP. Cette passerelle appelle le service Java JAX-WS, déployé à part. Les services et la base sont séparés dans le déploiement Docker du projet.">
+        <div class="slide-head">
+          <div class="kicker">01 · Les composants</div>
+          <h2>Un système réparti,<br>plusieurs rôles.</h2>
+          <p class="lead">Chaque composant expose une responsabilité claire. Les contrats permettent aux clients de collaborer sans partager leur implémentation.</p>
+        </div>
+        <div class="architecture" data-build="architecture">
+          <div class="connector c-ui-api"></div><div class="connector c-api-db"></div><div class="connector c-api-ai"></div><div class="connector c-api-soap"></div>
+          <span class="protocol p-rest">HTTPS · REST / JSON</span><span class="protocol p-sql">SQL</span><span class="protocol p-model">interne API</span><span class="protocol p-soap">SOAP · XML</span>
+          <article class="node interface"><span class="node-icon">UI</span><h3>Interface web</h3><p>Recherche, comptes et estimation, dans le navigateur.</p></article>
+          <article class="node api"><span class="node-icon">API</span><h3>Service SmartHome</h3><p>FastAPI : REST, logique métier et passerelle SOAP.</p></article>
+          <article class="node data"><span class="node-icon">DB</span><h3>Base relationnelle</h3><p>PostgreSQL : utilisateurs, annonces, favoris et prédictions.</p></article>
+          <article class="node intelligence"><span class="node-icon">ML</span><h3>Conseiller intelligent</h3><p>Module interne : modèle de prix, comparables et SHAP.</p></article>
+          <article class="node soap"><span class="node-icon">XML</span><h3>Service Java JAX‑WS</h3><p>Service SOAP existant, appelé par la passerelle FastAPI.</p></article>
+        </div>
+        <p class="architecture-hint"><b>À retenir :</b> l’interface utilisateur est distincte de l’interface de programmation (API).</p>
+      </section>
+
+      <section class="slide" data-build="journey" data-title="Une demande, quatre étapes" data-note="Prenons l’évaluation du prix demandé par un vendeur. Le navigateur envoie les caractéristiques de la maison en JSON à l’endpoint REST. Le service valide la requête, exécute le modèle Random Forest chargé en mémoire et compare l’estimation aux biens similaires lus dans PostgreSQL. Le résultat revient à l’interface, qui peut afficher un conseil avec des facteurs explicatifs. Les lectures catalogue et conseiller peuvent être routées vers le réplica configuré.">
+        <div class="slide-head">
+          <div class="kicker">02 · Un parcours métier</div>
+          <h2>Une demande.<br>Quatre étapes.</h2>
+          <p class="lead">L’estimation de prix montre comment l’API orchestre les données et le calcul.</p>
+        </div>
+        <div class="journey">
+          <article class="journey-card"><span class="step-no">01 / CLIENT</span><h3>Le vendeur saisit</h3><p>Surface, emplacement et prix demandé.</p><span class="mini">Interface web</span></article>
+          <div class="arrow">→</div>
+          <article class="journey-card"><span class="step-no">02 / ÉCHANGE</span><h3>L’API reçoit</h3><p>Requête HTTP, données JSON, validation des champs.</p><span class="mini">POST /advisor/evaluate</span></article>
+          <div class="arrow">→</div>
+          <article class="journey-card"><span class="step-no">03 / TRAITEMENT</span><h3>Le service compare</h3><p>Prédiction ML + annonces similaires en base.</p><span class="mini">Random Forest · PostgreSQL</span></article>
+          <div class="arrow">→</div>
+          <article class="journey-card"><span class="step-no">04 / RÉSULTAT</span><h3>Le conseil revient</h3><p>Estimation, écart de prix et explications.</p><span class="mini">Réponse JSON</span></article>
+        </div>
+        <div class="result-band"><strong>DONNÉES RÉPARTIES</strong><span>La base primaire reçoit les écritures ; un réplica peut servir les lectures. Le modèle calcule, la base conserve les informations métier.</span></div>
+      </section>
+
+      <section class="slide" data-title="REST et SOAP : deux styles d’échange" data-note="REST sert l’interface moderne avec des ressources HTTP et des réponses JSON. SOAP est conservé pour l’interopérabilité avec le service Java. Les messages SOAP suivent une enveloppe XML et le contrat WSDL décrit les opérations. XML est ici le format des messages SOAP ; ce n’est pas le moteur de base de données. La passerelle SmartHome transforme l’appel REST en requête SOAP vers Java.">
+        <div class="slide-head">
+          <div class="kicker">03 · Les protocoles</div>
+          <h2>Deux styles d’échange.<br>Un même système.</h2>
+        </div>
+        <div class="protocol-grid" data-build="protocols">
+          <article class="protocol-card rest-card">
+            <div class="protocol-title"><h3>REST</h3><span class="badge">Interface web</span></div>
+            <ul><li>Utilise les méthodes HTTP et des URL de ressources.</li><li>JSON transporte les données de l’application.</li><li>Simple à consommer depuis le navigateur et d’autres clients.</li></ul>
+            <pre><span class="json">POST</span> /api/v1/advisor/evaluate
+Content-Type: application/json
+
+{ "asking_price": 250000 }</pre>
+          </article>
+          <article class="protocol-card soap-card">
+            <div class="protocol-title"><h3>SOAP + XML</h3><span class="badge">Interopérabilité Java</span></div>
+            <ul><li>SOAP structure les messages dans une enveloppe XML.</li><li>Le WSDL décrit les opérations et leurs types.</li><li>La passerelle appelle le service Java JAX‑WS existant.</li></ul>
+            <pre><span class="xml">&lt;soap:Envelope&gt;</span>
+  <span class="xml">&lt;soap:Body&gt;</span>
+    predictPrice(features)
+  <span class="xml">&lt;/soap:Body&gt;</span>
+<span class="xml">&lt;/soap:Envelope&gt;</span></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Des composants autonomes, un service cohérent" data-note="Pour conclure : l’interface présente l’expérience utilisateur, REST expose les fonctions de l’application, PostgreSQL conserve les données relationnelles et le modèle fournit une estimation enrichie par les comparables. SOAP/XML maintient l’interopérabilité avec le service Java. Ces composants illustrent un système réparti : leurs échanges et contrats relient des responsabilités séparées. La réplication aide les lectures, tandis que les services peuvent évoluer indépendamment.">
+        <div class="slide-head">
+          <div class="kicker">04 · À retenir</div>
+          <h2>Des composants autonomes.<br>Un service cohérent.</h2>
+        </div>
+        <div class="closing" data-build="closing">
+          <div class="takeaways">
+            <article class="takeaway"><span class="num">01</span><div><h3>REST relie le web à l’API.</h3><p>HTTP et JSON rendent les échanges accessibles aux clients.</p></div></article>
+            <article class="takeaway"><span class="num">02</span><div><h3>SOAP/XML relie les systèmes existants.</h3><p>Le contrat WSDL précise les opérations Java disponibles.</p></div></article>
+            <article class="takeaway"><span class="num">03</span><div><h3>La base et le modèle ont des rôles distincts.</h3><p>L’une conserve les données ; l’autre produit une estimation.</p></div></article>
+          </div>
+          <div><p class="quote">C’est la collaboration par des <b>interfaces définies</b> qui transforme des services séparés en système réparti.</p><p class="closing-note">SmartHome · API FastAPI · PostgreSQL primaire/réplica · service Java JAX‑WS</p></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="notes" id="notes" aria-live="polite"><strong>Notes de présentation</strong><span id="note-text"></span></aside>
+    <div class="toast" id="toast" role="status" aria-live="polite">Diapositive plein écran · Échap pour quitter</div>
+    <footer class="bottombar">
+      <div><div class="progress-copy"><span id="counter">01</span> <span style="color:#768b9b">/ 05</span></div><div class="progress-track"><span id="progress"></span></div></div>
+      <nav class="controls" aria-label="Commandes du diaporama">
+        <button class="control text" id="notes-button" type="button" aria-expanded="false" aria-controls="notes">Notes</button>
+        <button class="control" id="previous" type="button" aria-label="Diapositive précédente">←</button>
+        <button class="control primary" id="next" type="button" aria-label="Diapositive suivante">→</button>
+        <button class="control" id="fullscreen" type="button" aria-label="Plein écran">⛶</button>
+      </nav>
+      <div class="keyhint">← → naviguer &nbsp;·&nbsp; Espace avancer &nbsp;·&nbsp; F plein écran</div>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const counter = document.getElementById('counter');
+      const progress = document.getElementById('progress');
+      const noteText = document.getElementById('note-text');
+      const notes = document.getElementById('notes');
+      const notesButton = document.getElementById('notes-button');
+      let current = 0;
+      let built = new Set();
+      const stages = {
+        architecture: ['.interface', '.c-ui-api', '.p-rest', '.api', '.c-api-db', '.p-sql', '.data', '.c-api-ai', '.p-model', '.intelligence', '.c-api-soap', '.soap'],
+        journey: ['.journey-card:nth-of-type(1)', '.arrow:nth-of-type(1)', '.journey-card:nth-of-type(2)', '.arrow:nth-of-type(2)', '.journey-card:nth-of-type(3)', '.arrow:nth-of-type(3)', '.journey-card:nth-of-type(4)', '.result-band'],
+        protocols: ['.protocol-card:nth-child(1)', '.protocol-card:nth-child(2)'],
+        closing: ['.takeaway:nth-child(1)', '.takeaway:nth-child(2)', '.takeaway:nth-child(3)']
+      };
+
+      function buildSlide(index) {
+        const group = slides[index].hasAttribute('data-build') ? slides[index] : slides[index].querySelector('[data-build]');
+        if (!group || built.has(index)) return;
+        built.add(index);
+        const key = group.dataset.build;
+        const selectors = stages[key] || [];
+        selectors.forEach((selector, step) => {
+          const element = group.querySelector(selector);
+          if (element) window.setTimeout(() => element.classList.add('show'), 120 + step * 105);
+        });
+      }
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === current);
+          slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        });
+        counter.textContent = String(current + 1).padStart(2, '0');
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        noteText.textContent = slides[current].dataset.note;
+        document.title = `${slides[current].dataset.title} — SmartHome`;
+        buildSlide(current);
+        notes.classList.remove('open');
+        notesButton.setAttribute('aria-expanded', 'false');
+      }
+      const next = () => show(current + 1);
+      const previous = () => show(current - 1);
+      document.getElementById('next').addEventListener('click', next);
+      document.getElementById('previous').addEventListener('click', previous);
+      notesButton.addEventListener('click', () => {
+        const open = !notes.classList.contains('open');
+        notes.classList.toggle('open', open);
+        notesButton.setAttribute('aria-expanded', String(open));
+      });
+      document.getElementById('fullscreen').addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.getElementById('deck').requestFullscreen();
+        } catch (_) { /* Fullscreen may be blocked when launched as a local file. */ }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight' || event.key === ' ') { event.preventDefault(); next(); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); previous(); }
+        if (event.key.toLowerCase() === 'f') document.getElementById('fullscreen').click();
+        if (event.key === 'Escape') notes.classList.remove('open');
+      });
+      let startX = null;
+      document.querySelector('.viewport').addEventListener('touchstart', event => { startX = event.changedTouches[0].clientX; }, {passive:true});
+      document.querySelector('.viewport').addEventListener('touchend', event => {
+        if (startX === null) return;
+        const distance = event.changedTouches[0].clientX - startX;
+        if (Math.abs(distance) > 55) (distance < 0 ? next : previous)();
+        startX = null;
+      }, {passive:true});
+      document.addEventListener('fullscreenchange', () => {
+        const toast = document.getElementById('toast');
+        if (!document.fullscreenElement) return;
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+      window.addEventListener('beforeprint', () => slides.forEach((_, index) => buildSlide(index)));
+      show(0);
+    })();
+  </script>
+</body>
+</html>

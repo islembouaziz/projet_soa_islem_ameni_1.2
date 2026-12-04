@@ -1,0 +1,1 @@
+<?xml version='1.0' encoding='UTF-8'?><S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/"><S:Body><ns2:getStatusResponse xmlns:ns2="http://ws.houseiq.com/"><statusReport>{ "soap_service": "UP", "rest_service": "DOWN", "error": "Connection refused: no further information" }</statusReport></ns2:getStatusResponse></S:Body></S:Envelope>

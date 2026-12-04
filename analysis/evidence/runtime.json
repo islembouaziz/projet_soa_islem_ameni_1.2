@@ -1,0 +1,91 @@
+{
+  "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+  "source_modified": false,
+  "model_load_log": "============================================================\n  HouseIQ REST Service — Démarrage\n============================================================\n  [OK] Dossier api/ trouvé : C:\\Users\\omar\\Desktop\\islem\\soa\\api\n[1] Loading model.pkl...\n[1] Model loaded!\n[2] Loading columns.pkl...\n[2] Columns loaded!\n[3] Loading training_data.pkl...\n  [ERREUR] No module named 'pyarrow'\n============================================================\n  Swagger UI  : http://localhost:8000/docs\n  ReDoc       : http://localhost:8000/redoc\n============================================================\n",
+  "model_load_warnings": [
+    "Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/",
+    "Trying to unpickle estimator ColumnTransformer from version 1.9.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator DecisionTreeRegressor from version 1.9.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator OneHotEncoder from version 1.9.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator Pipeline from version 1.9.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator RandomForestRegressor from version 1.9.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator SimpleImputer from version 1.9.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ],
+  "model_loaded": false,
+  "rest": {
+    "GET /": {
+      "status": 200,
+      "body": {
+        "status": "HouseIQ REST Service is running",
+        "version": "2.0.0 (SOA)",
+        "model": "Random Forest (510 arbres, max_depth=30)",
+        "endpoints": {
+          "predict": "POST /predict",
+          "stats": "GET  /stats",
+          "neighborhoods": "GET  /neighborhoods",
+          "find_by_budget": "GET  /find-by-budget/{budget}",
+          "swagger": "GET  /docs"
+        }
+      }
+    },
+    "POST /predict": {
+      "status": 503,
+      "body": {
+        "detail": "Modèle ML non disponible. Lancez train_and_save_model.py d'abord."
+      }
+    },
+    "GET /stats": {
+      "status": 503,
+      "body": {
+        "detail": "Données indisponibles"
+      }
+    }
+  },
+  "invalid_features_accepted": {
+    "input": {
+      "FirstFlrSF": -20,
+      "SecondFlrSF": -10,
+      "YearBuilt": 2020,
+      "YrSold": 2006
+    },
+    "house_age": -14
+  },
+  "no_model_health": {
+    "root": {
+      "status": "HouseIQ REST Service is running",
+      "version": "2.0.0 (SOA)",
+      "model": "Random Forest (510 arbres, max_depth=30)",
+      "endpoints": {
+        "predict": "POST /predict",
+        "stats": "GET  /stats",
+        "neighborhoods": "GET  /neighborhoods",
+        "find_by_budget": "GET  /find-by-budget/{budget}",
+        "swagger": "GET  /docs"
+      }
+    },
+    "predict_status": 503
+  },
+  "soap": {
+    "original_predict": {
+      "status": 500,
+      "fault": "Méthode de répartition introuvable pour {http://ws.houseiq.com/}houseFeatures",
+      "body": "<?xml version='1.0' encoding='UTF-8'?><S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\"><S:Body><S:Fault xmlns:ns4=\"http://www.w3.org/2003/05/soap-envelope\"><faultcode>S:Client</faultcode><faultstring>Méthode de répartition introuvable pour {http://ws.houseiq.com/}houseFeatures</faultstring></S:Fault></S:Body></S:Envelope>"
+    },
+    "original_status": {
+      "status": 200,
+      "fault": null,
+      "body": "<?xml version='1.0' encoding='UTF-8'?><S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\"><S:Body><ns2:getStatusResponse xmlns:ns2=\"http://ws.houseiq.com/\"><statusReport>{ \"soap_service\": \"UP\", \"rest_service\": \"DOWN\", \"error\": \"Connection refused: no further information\" }</statusReport></ns2:getStatusResponse></S:Body></S:Envelope>"
+    },
+    "contract_status": {
+      "status": 200,
+      "fault": null,
+      "body": "<?xml version='1.0' encoding='UTF-8'?><S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\"><S:Body><ns2:getStatusResponse xmlns:ns2=\"http://ws.houseiq.com/\"><statusReport>{ \"soap_service\": \"UP\", \"rest_service\": \"DOWN\", \"error\": \"Connection refused: no further information\" }</statusReport></ns2:getStatusResponse></S:Body></S:Envelope>"
+    },
+    "contract_predict": {
+      "status": 500,
+      "fault": "Erreur lors de la prédiction : Connection refused: no further information",
+      "body": "<?xml version='1.0' encoding='UTF-8'?><S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\"><S:Body><S:Fault xmlns:ns4=\"http://www.w3.org/2003/05/soap-envelope\"><faultcode>S:Server</faultcode><faultstring>Erreur lors de la prédiction : Connection refused: no further information</faultstring></S:Fault></S:Body></S:Envelope>"
+    }
+  },
+  "original_test_console": "\n\u001b[1m\u001b[96m════════════════════════════════════════════════════════════\u001b[0m\n\u001b[1m\u001b[96m  TEST SOAP — predictPrice() — XML brut  [reproduction audit]\u001b[0m\n\u001b[1m\u001b[96m════════════════════════════════════════════════════════════\u001b[0m\n  \u001b[94m[i]\u001b[0m Enveloppe SOAP/XML envoyée :\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope\n    xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\"\n    xmlns:tns=\"http://ws.houseiq.com/\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <tns:houseFeatures>\n      <overallQual>5</overallQual>\n      <grLivArea>1500</grLivArea>\n      <totalBsmtSF>800</totalBsmtSF>\n      <yearBuilt>2000</yearBuilt>\n      <yrSold>2010</yrSold>\n      <garageCars>2</garageCars>\n      <fullBath>2</fullBath>\n      <halfBath>0</halfBath>\n      <bsmtFullBath>0</bsmtFullBath>\n      <bsmtHalfBath>0</bsmtHalfBath>\n      <totRmsAbvGrd>7</totRmsAbvGrd>\n      <fireplaces>1</fireplaces>\n      <lotArea>8500</lotArea>\n      <garageArea>480</garageArea>\n      <openPorchSF>40</openPorchSF>\n      <woodDeckSF>0</woodDeckSF>\n      <neighborhood>NAmes</neighborhood>\n      <msZoning>RL</msZoning>\n      <houseStyle>1Story</houseStyle>\n      <exterQual>TA</exterQual>\n      <kitchenQual>TA</kitchenQual>\n      <bsmtQual>TA</bsmtQual>\n      <foundation>PConc</foundation>\n      <centralAir>Y</centralAir>\n      <saleType>WD</saleType>\n      <saleCondition>Normal</saleCondition>\n    </tns:houseFeatures>\n  </soapenv:Body>\n</soapenv:Envelope>\n  \u001b[92m[✓]\u001b[0m HTTP 500 — Réponse SOAP reçue\n\n\u001b[1m  RÉPONSE SOAP/XML :\u001b[0m\n<?xml version=\"1.0\" ?>\n<S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <S:Body>\n    <S:Fault xmlns:ns4=\"http://www.w3.org/2003/05/soap-envelope\">\n      <faultcode>S:Client</faultcode>\n      <faultstring>Méthode de répartition introuvable pour {http://ws.houseiq.com/}houseFeatures</faultstring>\n    </S:Fault>\n  </S:Body>\n</S:Envelope>\n\n"
+}

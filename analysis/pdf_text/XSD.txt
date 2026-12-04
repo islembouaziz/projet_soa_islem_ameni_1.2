@@ -1,0 +1,313 @@
+
+=== PAGE PDF 1 ===
+XML-Schema
+Amel ZAYANI 
+Maître de conférences  
+Département informatique et des communications 
+Faculté des Sciences de Sfax 
+Année Universitaire 2020-2021
+
+=== PAGE PDF 2 ===
+2
+Namespace : définition
+•Permet d'éviter les doubles-sens de certains éléments XML 
+portant le même nom mais ayant des significations différentes 
+▫Des conflits de noms peuvent alors survenir si deux éléments portent 
+des noms identiques dans deux DTD différentes (par exemple 
+fn=fonction dans MathML, fn=foot notes dans Basic-Text) 
+•Permet de différencier des éléments et des attributs 
+provenant de vocabulaires différents avec des significations 
+différentes et pouvant être amenés à partager le même nom 
+•Est fréquemment utilisé en XML : 
+▫ soit pour faire référence à un langage défini par le développeur pour 
+des besoins métiers 
+▫soit pour faire référence à une spécification (ou langage) comme c'est 
+le cas, par exemple, avec XSD
+
+=== PAGE PDF 3 ===
+3
+•Tous des recommandations W3C 
+▫XHTML, HTML exprimé en XML, nouveau langage du Web 
+▫SVG, Scalar Vector Graphic, langage des graphiques du Web. Mode 
+vectoriel 
+▫SMIL, Synchronized Multimedia Integration Language, permet d'intégrer un 
+ensemble d'objets multimédia dans une présentation multimédia 
+synchronisée 
+▫MathML, langage pour décrire des formules (notations) mathématiques 
+avec leur structure et leur contenu. Permettre à des textes mathématiques 
+d'êtres échangés et traités dans le  Web 
+▫VoiceXML, pour les interactions vocales 
+▫etc.
+Namespace : domaines
+
+=== PAGE PDF 4 ===
+4
+Namespace : syntaxe
+•Syntaxe d'une référence à un espace de noms 
+   <element xmlns:nom_espacenoms="URI décrivant l'espace 
+de noms">  
+•Syntaxe pour référencer un élément ou un attribut 
+appartenant à un espace de nom particulier la syntaxe est 
+la suivante : 
+<nom_espacenom:nom_element    
+nom_espacenom:nom_attribut="val_attribut"> 
+... 
+</nomespacenom:nom_element> 
+
+=== PAGE PDF 5 ===
+5
+Namespace : Exemple
+•Le préfixe permet de retrouver le langage 
+<!-- définition des espaces de noms --> 
+ <tag  
+  xmlns:mic="http://www.michelin.com/2001/Guide", 
+  xmlns:pj=http://www.pagejaune.com/2001/
+Annuaire 
+> 
+<!-- utilisation des espaces de noms --> 
+ <mic:Adresse> 
+  <ville>Villeurbanne</ville><zip>69100</zip> 
+</mic:Adresse> 
+ <pj:Adresse>Villeurbanne 69 Rhône</pj:Adresse>
+
+=== PAGE PDF 6 ===
+6
+XML Schema
+•Le schéma est spécifié en XML 
+▫pas de nouveau langage 
+•Un schéma d'un document définit: 
+▫les éléments possibles dans le document 
+▫les attributs associés à ces éléments 
+▫la structure du document et les types de données  
+•Présente de nombreux avantages 
+▫structures de données avec types de données  
+▫extensibilité par héritage et ouverture 
+▫analysable par un parseur XML standard 
+•Reprendre les acquis des DTD 
+▫Plus riche et complet que les DTD 
+•Permettre de typer les données 
+▫Éléments simples et complexes 
+▫Attributs simples 
+•Permettre de définir des contraintes 
+▫Existence, obligatoire, optionnel 
+▫Domaines, cardinalités, références 
+▫Patterns, ...
+
+=== PAGE PDF 7 ===
+7
+XML Schema : Le modèle des schémas
+•Déclaration des éléments et attributs  
+▫Nom 
+▫Typage similaire à l'objet 
+•Spécification de types simples 
+▫Grande variété de types 
+•Génération de types complexes 
+▫Séquence (Sequence) 
+▫Choix (Choice) 
+▫Tas (All)
+
+=== PAGE PDF 8 ===
+8
+•Déclaration dans le document XML: 
+▫<ROOT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:noNamespaceSchemaLocation=" chemin.xsd"> 
+•XSD  
+▫En-tête 
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"> 
+▫Définition d’éléments 
+▫Définition d’attributs 
+•Traduire des DTDs vers XSD
+XML Schema : Syntaxe
+
+=== PAGE PDF 9 ===
+9
+Définition d’attributs : type
+
+
+=== PAGE PDF 10 ===
+10
+XML Schema : Types simples
+•d'éléments ou d'attributs 
+•plus de 40 types simples prédéfinis 
+▫string, integer, int, long, decimal, float, time, etc. 
+•de nouveaux types simples peuvent être créés à partir de la 
+dérivation des types simples prédéfinis 
+▫par restriction (sous-ensemble de valeurs possibles)
+
+=== PAGE PDF 11 ===
+11
+XML Schema : Les types simples prédéfinis
+
+
+=== PAGE PDF 12 ===
+12
+•Est défini par la balise <xsd:complexType> </
+xsd:complexType> qui peut emboîter : 
+▫Déclaration avec séquence : tous les éléments doivent 
+apparaître dans n’importe un ordre séquentiel  
+• <xsd:sequence>… </xsd:sequence> 
+▫Déclaration avec choix : l’un des élément doit apparaître  
+•<xsd:choice >…</xsd:choice>  
+▫Déclaration sans ordre : tous les éléments doivent apparaître 
+zéro ou une fois, dans n’importe quel ordre 
+•<xsd:all> …<xsd:all>
+Type complexe
+
+=== PAGE PDF 13 ===
+13
+Modélisation graphique (Les relations père-fils)
+•Relation de type "Sequence" : L'élément père peut inclure 
+un ou plusieurs fils 
+•Relation de type "Choice" : L'élément père doit inclure 
+seulement un fils 
+•Relation de type "All" : L'élément père doit inclure tous 
+ses fils
+
+
+=== PAGE PDF 14 ===
+14
+<xsd:element name="adress"> 
+ <xsd:complexType> 
+  <xsd:choice> 
+   <xsd:element name= "ville" type="xsd:string"/> 
+   <xsd:element name= “pays" type="xsd:string"/> 
+  </xsd:choice> 
+ </xsd:complexType> 
+</xsd:element> 
+•Exemple d’instanciation 
+   
+Type complexe avec choix
+<adress> 
+   <ville>Sfax</ville> </adress>
+<adress> 
+     <pays>Tunisie</pays> 
+</adress>OU
+L’opérateur  "|" en DTD
+
+=== PAGE PDF 15 ===
+15
+<xsd:element name="adress"> 
+ <xsd:complexType> 
+  <xsd:all> 
+   <xsd:element name= "ville" type="xsd:string"/> 
+   <xsd:element name= “pays" type="xsd:string"/> 
+  </xsd:all> 
+ </xsd:complexType> 
+</xsd:element> 
+•Exemple d’instanciation  
+   
+Type complexe sans ordre
+<adress> 
+      <ville>Sfax</street> 
+      <pays>Tunisie</pays> 
+ </adress>
+OU
+ <adress> 
+      <pays>Tunisie</pays> 
+      <ville>Sfax</street> 
+ </adress>
+Pas d’équivalent en DTD
+
+=== PAGE PDF 16 ===
+16
+XML Schema : Facettes d'occurrence
+•Facette = aspect définissant un espace de valeur 
+▫Pour un élément 
+•minOccurs  
+•maxOccurs (unbounded si pas de nombre de val. Maximum) 
+•default (valeur par défaut) 
+•fixed (valeur fixée) 
+•Pour un attribut
+<xsd:element  
+ name="date" 
+ type="integer"  
+ minOccurs="0"  
+ maxOccurs="1"  
+ fixed="2000"  
+ default="2000"/> 
+<xsd:attribute  
+ name="price"  
+ type="integer"  
+ use="required | optional | fixed | default"  
+ value="123"/> 
+
+=== PAGE PDF 17 ===
+17
+Modélisation graphique (Occurrence des éléments)
+•Élément Unique : le nombre maximum et le nombre 
+minimum d'occurrence = 1 
+•Élément Optionnel : le nombre minimum d'occurrence = 0 
+•Élément Multiple : le nombre maximum d'occurrence > 1 
+• 
+Éléments Optionnel ou Multiple : le nombre minimum = 0 
+et le nombre maximum d'occurrence > 1
+
+
+=== PAGE PDF 18 ===
+18
+•Le type passwd est composé de 4 à 6 caractères grâce 
+aux 2 facettes 
+  
+ <xs:simpleType name="passwd"> 
+  <xs:restriction base="xs:string"> 
+   <xs:minLength value="4"/> 
+   <xs:maxLength value="6"/> 
+  </xs:restriction> 
+ </xs:simpleType> 
+•Entier compris entre 10 et 20   
+ <xs:restriction base="xs:nonNegativeInteger"> 
+  <xs:minInclusive value="10"/> 
+  <xs:maxExclusive value="20"/> 
+ </xs:restriction>
+Facettes d'occurrence : exemple
+
+=== PAGE PDF 19 ===
+19
+XML Schema : Type simple étendu
+•Facette Pattern = aspect définissant un espace de valeur 
+grâce à une expression régulière 
+•Spécification d'un motif à l'aide d'expression régulière  
+▫Exemples: 
+•Date sous la forme : 16-10-1959 
+•Code sous la forme : Catch-22
+<xsd:simpleType name="Date"> 
+ <xsd:restriction base="xsd:string"> 
+  <xsd:pattern value="\d{2}-\d{2}-\d{4}"/> 
+ </xsd:restriction> 
+</xsd:simpleType> 
+<xsd:simpleType name="code"> 
+ <xsd:restriction base="xsd:string"> 
+  <xsd:pattern value="[A-Za-z]{5}-\d{2}"/> 
+ </xsd:restriction> 
+</xsd:simpleType> 
+
+=== PAGE PDF 20 ===
+20
+XML Schema : Type énuméré
+
+
+=== PAGE PDF 21 ===
+21
+XML Schema : Type liste
+•Élément de type liste de jours de la semaine : 
+<xsd:simpleType name="ListeJour"> 
+ <xsd:list itemType="jourSemaine"/> 
+</xsd:simpleType> 
+<xsd:element name="jours" type="ListeJour"/> 
+<jours> mardi </jours> 
+
+=== PAGE PDF 22 ===
+22
+XML Schema : Type simple avec attribut (1/2)
+•Déclaration d'un élément de type simple avec attribut  
+•Élément
+<xsd:element name="price"> 
+      <xsd:complexType> 
+ <xsd:simpleContent> 
+  <xsd:extension base="xsd:decimal"> 
+   <xsd:attribute name="currency" type="xsd:string" /> 
+  </xsd:extension> 
+ </xsd:simpleContent> 
+       </xsd:complexType> 
+</xsd:element> 
+<price currency="Dinars"> 423.460 </price> 

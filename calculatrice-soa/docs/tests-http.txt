@@ -1,0 +1,10 @@
+test_browser_cors_preflight (__main__.CalculatorIntegration) ... ok
+test_division_by_zero_is_a_fault (__main__.CalculatorIntegration) ... ok
+test_invalid_inputs_do_not_return_results (__main__.CalculatorIntegration) ... ok
+test_same_decimal_results_on_both_protocols (__main__.CalculatorIntegration) ... ok
+test_wsdl_and_registry (__main__.CalculatorIntegration) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.409s
+
+OK

@@ -1,0 +1,5 @@
+.venv/
+.run/
+__pycache__/
+soap-service/target/classes/
+tests/artifacts/

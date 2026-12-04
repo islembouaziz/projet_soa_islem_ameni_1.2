@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Browser SOAP: 8 x 7 = 56 through the real Java service",
+    "Browser REST: comma inputs and Enter submit return exact 0.3",
+    "Failed calculation clears result and cannot be narrated as success",
+    "Responsive calculator at 390px, no horizontal overflow",
+    "Narration: play, pause, resume, onend advance, stop without stale advance",
+    "All nine architecture stages reach the completed conception diagram",
+    "French voice selection and narration speed are applied",
+    "HouseIQ standalone HTML: 17 scenes, server-first progressive WSDL reveal",
+    "Missing French voice: text stays usable and presentation does not auto-run"
+  ],
+  "speech_audio_listened": false,
+  "speech_lifecycle": "mocked Web Speech API; no claim of listening to native audio",
+  "native_french_voices": [
+    "Microsoft Hortense - French (France)",
+    "Microsoft Julie - French (France)",
+    "Microsoft Paul - French (France)"
+  ],
+  "native_voice_events": {
+    "started": true,
+    "ended": true,
+    "error": null
+  },
+  "page_errors": []
+}

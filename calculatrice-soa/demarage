@@ -1,0 +1,18 @@
+Depuis PowerShell, dans le dossier du projet :
+
+cd "C:\Users\Islem\Desktop\9raya_ma7nona\soa\calculatrice-soa"
+.\demarrer.cmd
+
+Pour démarrer sans double-clic :
+
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\start.ps1"
+
+Puis ouvre : http://127.0.0.1:8100/
+
+Arrêter :
+.\arreter.cmd
+
+Pour relancer proprement :
+.\arreter.cmd
+.\demarrer.cmd
+

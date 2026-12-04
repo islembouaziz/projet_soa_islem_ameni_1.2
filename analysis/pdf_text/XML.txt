@@ -1,0 +1,1130 @@
+
+=== PAGE PDF 1 ===
+1
+XML
+Amel Zayani 
+Faculté des Sciences de Sfax                      
+
+
+=== PAGE PDF 2 ===
+Amel Zayani
+□ XML définit un système permettant de créer des balises 
+modulaires, c'est-à-dire pouvoir donner la possibilité 
+d'utiliser des balises provenant de différents langages à 
+balise au sein d'un même document grâce à la notion 
+d'espace de noms.  
+□ La définition d'un espace de nom permet d'associer toutes 
+les balises d'un langage à un groupe afin d'être capable de 
+mêler différents langages à balise dans un même 
+document XML (être capable de dissocier les éléments de 
+HTML contenus dans le document des balises XML, ou 
+mieux : pouvoir mettre du HTML, MathML, et CML dans un 
+même document). 
+Introduction
+2
+
+=== PAGE PDF 3 ===
+Amel Zayani 3
+Document structuré
+□Un document peut se définir par le fond et par la 
+forme 
+▪Forme = structure + présentation 
+▪Fond = structure + sémantique 
+□Multiples approches dont les plus connues sont : 
+▪SGML pour la structuration 
+▪HTML pour la présentation 
+▪Certaines approches mélangent le fond et la forme 
+(XML)
+
+=== PAGE PDF 4 ===
+Amel Zayani 4
+Historique
+□ 1970 : GML (Generalized Markup Language) 
+▪Langage dédiè à la description de document 
+□ 1986 : SGML (Standard Generalized Markup Language) 
+▪Norme internationale pour la représentation des documents 
+▪Langage trop lourd et complexe pour le Web : n’a pas été retenue 
+□ 1990 : HTML 1.0 (Hyper Text Markup Language) 
+▪Application « pauvre » de SGML pour le Web 
+▪Langage sémantiquement figé 
+□ 1997 : XML (eXtensible Markup Language) 
+▪Une version simplifiée de SGML adaptée au Web 
+▪Standardisation en cours, langage ouvert 
+▪Disponible avec différents navigateurs
+
+=== PAGE PDF 5 ===
+Amel Zayani 5
+HTML
+□ Proposé par le W3C comme format de documents 
+sur le Web 
+□Application de SGML pour le Web  
+□Langage simple avec des balises standardisées 
+permettant la mise en forme d’un texte 
+□Standard reconnu par tous les navigateurs 
+□Langage très populaire sur le Web
+
+=== PAGE PDF 6 ===
+Amel Zayani 6
+HTML : exemple
+<html> 
+ <head>  <title> Bibliographie </title> </head> 
+ <body> 
+  <h2> Bibliographie XML </h2>   
+  <ul> 
+   <li> Alain MICHARD 
+    <i> XML - Langage et applications</i> 
+    Paris, Eyrolles, 1998 
+   </li> 
+   <li> Elliote Rusty Harold 
+    <i> XML - Le guide de l'utilisateur </i> 
+   </li>    
+   <li> Cyril Vincent 
+    <i> XML et les services Web </i> 
+   </li> 
+   <li> 
+    Elliotte Rusty Harold, W.Scott Means 
+    <i> XML en concentré </i>   
+   </li> 
+  </ul>  
+ </body> 
+</html>
+
+=== PAGE PDF 7 ===
+Amel Zayani
+HTML : exemple
+7
+
+
+=== PAGE PDF 8 ===
+Amel Zayani 8
+HTML : critiques
+□  HTML est fait pour être affiché dans un "browser"  
+▪Pas pour échanger de l’information entre programmes  
+□ HTML ne respecte pas de sémantique formelle 
+▪On peut sans aucune contraintes construire un document avec des balises 
+H2 et sans balise H1 
+□ HTML est faible pour décrire le contenu d’information 
+□ Ne permet pas de "marquer"  les informations en fonction de leur 
+signification  
+▪Si l’on souhaite présenter des informations concernant la chimie (pas de 
+blises ATOME ou MOLECULE)  
+▪Il est hors de question de songer à intégrer de telles balises dans la norme 
+HTML 
+➔ La prise en compte des spécificités de tous les métiers et de toutes 
+les spécialisations est impossible
+
+=== PAGE PDF 9 ===
+Amel Zayani 9
+XML
+□un nouveau langage d’échange basé sur le balisage  
+□Plus complexe et performent que HTML 
+□Développé par XML Working Group dirigé par le 
+W3C (depuis 996) 
+□XML 1.0 : recommandation officielle du W3C depuis 
+le 10 février 1998 
+□Doit soutenir une grande variété d’applications 
+□Les documents XML doivent être lisibles par 
+l’homme et raisonnablement claires (à la différence 
+de HTML)
+
+=== PAGE PDF 10 ===
+Amel Zayani 10
+XML : exemple (lettre)
+
+
+=== PAGE PDF 11 ===
+Amel Zayani 11
+<?xml version="1.0"  ?> 
+<biblio> 
+   <livre annee="1998"> 
+       <titre> XML - Langage et applications     
+       </titre>  
+       <auteur>  
+           <prenom> Alain  </prenom> 
+           <nom>  MICHARD </nom>  
+       </auteur>  
+       <editeur> 
+            <nom>Eyrolles</nom> 
+            <endroit> Paris</endroit> 
+       </editeur> 
+   </livre>  
+   <livre annee="1999"> 
+       <titre> Construire une application XML        
+       </titre>  
+       <auteur>  
+              <prenom> Jean-Christophe  </prenom> 
+              <nom>  Bernadac </nom>  
+        </auteur>  
+         <auteur>  
+             <prenom> François  </prenom> 
+             <nom>  Knab </nom>  
+         </auteur>  
+         <editeur> 
+ <nom>Eyrolles</nom> 
+               <endroit> Paris</endroit> 
+         </editeur> 
+   </livre> 
+   <livre annee="1999"> 
+         <titre> XML en Action</titre>  
+         <auteur>  
+ <prenom> William  </prenom> 
+ <nom> J. Pardi </nom>  
+         </auteur>  
+         <editeur> 
+ <nom>Microsoft Press</nom> 
+ <endroit> Paris</endroit> 
+          </editeur> 
+    </livre> 
+</biblio>
+XML : exemple (1/2)
+
+=== PAGE PDF 12 ===
+Amel Zayani 12
+XML : exemple (2/2) 
+
+=== PAGE PDF 13 ===
+13
+Structure d'un document XML 
+
+=== PAGE PDF 14 ===
+Amel Zayani 14
+HTML vs XML
+HTML XML
+Orienté affichage 
+•affichage dans un 
+navigateur 
+•Balisage < > incomplet (sauf 
+XHTML) 
+•Destiné à la présentation 
+des données 
+•Eléments prédéfinis 
+• Presque tout est acceptable 
+• Liens unidirectionnels sur 
+un document entier
+Orienté données 
+•Nécessite des applications 
+spécifiques pour lire, écrire et 
+exploiter les données 
+•Balisage < > complet  
+•Permet l’échange de données 
+entre les applications logicielles 
+•Possibilité de créer des 
+éléments 
+•Requiert une validation 
+•Liens bidirectionnels, sur des 
+segments de document grâce à 
+XLinket XPointer 
+
+=== PAGE PDF 15 ===
+Amel Zayani
+Introduction
+□Un document XML doit être bien formé selon 
+la structure logique suivante : 
+▪Un prologue 
+▪Un seul élément racine (root) 
+▪Un arbre d’éléments et de leurs attributs 
+▪Commentaires et instructions de traitement
+15
+
+=== PAGE PDF 16 ===
+Amel Zayani
+Prologue
+□ Un document XML commence toujours par un prologue contenant : 
+▪<?xml version="1.0"  ?> 
+▪Ce prologue permet aussi de définir l’encodage : 
+▪Il peut être complété par la déclaration d’instructions de traitement 
+destinées aux applications qui vont utiliser le document XML. 
+▪Il peut définir une déclaration de type de document
+16
+
+
+=== PAGE PDF 17 ===
+Amel Zayani
+Prologue : instructions de traitement 
+□ Sont déclarées au sein du document sous la forme  
+▪<?application instructions+ ?> 
+□ Exemple  
+▪<?xml-stylesheet type="text/xsl"?> 
+▪Permet au navigateur de visualiser un document XML à l’aide de sa 
+feuille de style XSL 
+▪Le résultat de l’exemple précédent  
+17
+
+
+=== PAGE PDF 18 ===
+Amel Zayani
+Prologue : type de document
+□La définition de règles de structure logique utilise 
+une syntaxe dite de DTD (Document Type 
+Definition) 
+□La présence d’une DTD est facultative pour un 
+document XML 
+□Exemple 
+ <!DOCTYPE biblio [ 
+  …  
+ ]> 
+ un document XML doit contenir l’élément racine <biblio>
+18
+
+=== PAGE PDF 19 ===
+Amel Zayani
+Commentaires
+□Débutent par la balise  
+▪<!- -   
+□Se terminent par la balise  
+▪- -> 
+□Exemple 
+▪<!- -  Ceci est un commentaire - ->
+19
+
+=== PAGE PDF 20 ===
+Amel Zayani 20
+Arbre d’éléments
+□Un document XML est composé d’éléments 
+structurés sous la forme d’un arbre 
+▪Un seul élément racine 
+▪Et un arbre d’éléments et de leurs attributs 
+□Exemple
+
+
+=== PAGE PDF 21 ===
+Amel Zayani
+□Un élément d’un document XML 
+▪Une balise d’ouverture   : <balise>  
+▪Le contenu de l’élément peut être : 
+□ Une ou plusieurs valeurs de type chaîne de caractère 
+□ Une ou plusieurs balises  
+□ Des valeurs et des balises 
+□ Vide  : dans ce cas pas de balise de fermeture est la 
+suivante : <balise/>  
+▪Une balise de fermeture  : </balise>
+21
+Arbre d’éléments
+
+=== PAGE PDF 22 ===
+Amel Zayani
+22
+element type
+character content
+Element
+Empty 
+element
+Element content
+<biblio> 
+ <livre annee="1998"> 
+      <auteur>  
+           <prenom> Alain  </prenom> 
+           <nom>  MICHARD </nom>  
+       </auteur>  
+       <traducteur prefix="non"/> 
+       <titre> XML - Langage et applications   </titre>  
+  </livre> 
+</biblio>
+root
+Arbre d’éléments : exemple
+
+=== PAGE PDF 23 ===
+Amel Zayani
+23
+Arbre d’éléments : exemple
+Contenu de l’élément titre 
+est une chaine de caractére
+Elément : “ livre “
+Contenu de l’élement 
+“traducteur “ est vide
+Contenu de 
+l’élément “livre “
+<biblio> 
+ <livre annee="1998"> 
+      <auteur>  
+           <prenom> Alain  </prenom> 
+           <nom>  MICHARD </nom>  
+       </auteur>  
+       <traducteur prefix="non"/> 
+       <titre> XML - Langage et applications   </titre>  
+  </livre> 
+</biblio>
+Racine “biblio”
+
+=== PAGE PDF 24 ===
+Amel Zayani
+<biblio> 
+ <livre annee="1998"> 
+      <auteur>  
+           <prenom> Alain  </prenom> 
+           <nom>  MICHARD </nom>  
+       </auteur>  
+       <traducteur prefix="non"/> 
+       <titre> XML - Langage et applications   </titre>  
+  </livre> 
+</biblio>
+24
+Arbre d’éléments et les attributs : 
+exemple
+Valeur de l’attribut
+Nom de l’attribut 
+
+=== PAGE PDF 25 ===
+Amel Zayani
+Exemple de document XML non valide
+25
+□ Un document XML ne tolère pas la casse 
+□ Exemple <?xml version="1.0" encoding="ISO-8859-15"?> 
+<biblio> 
+      <livre> 
+ <titre> XML - Langage et applications </titre>  
+ <auteur>  
+  <prenom> Alain  </Prenom> 
+  <nom>  MICHARD </nom>  
+ </auteur>  
+        </livre> 
+</biblio>
+
+=== PAGE PDF 26 ===
+26
+XML Schema 
+
+=== PAGE PDF 27 ===
+Amel Zayani
+□XML est seulement une syntaxe 
+□ XML ne porte pas de sémantique 
+□ Uniquement description de structure 
+□Pas assez de contraintes sur les données manipulées 
+▪Toute données est une chaine de caractères 
+▪Impossible de 
+□ spécifier des types simples 
+▪ex. entiers, dates, etc. 
+□ spécifier des cardinalités simples 
+▪ex. ≪ un ARTICLE aura entre 1 et 4 MOTS-CLE ≫ 
+□ spécifier des contraintes simples 
+▪ ex. entier positif 
+□ 
+Introduction (1/3)
+27
+
+=== PAGE PDF 28 ===
+Amel Zayani
+Introduction (2/3)
+□Il est courant d'utiliser plusieurs DTD pour 
+construire un document XML.  
+□Des conflits de noms peuvent alors survenir si 
+deux éléments portent des noms identiques 
+dans deux DTD différentes (par exemple 
+fn=fonction dans MathML, fn=foot notes dans 
+Basic-Text).
+28
+
+=== PAGE PDF 29 ===
+Amel Zayani
+□ Un des moyens de pallier certains problèmes 
+▪XML-schema est exprimé en XML 
+□ Possibilité de spécifier plus de contraintes sur les 
+ données 
+□ Possibilités avancées d’extension des schémas 
+□un peu plus complexe (car plus riche) que les DTD 
+□Flexibilité 
+□Support de namespace (espaces de noms)
+Introduction (3/3)
+29
+
+=== PAGE PDF 30 ===
+Amel Zayani
+Namespace (1/2)
+□permettent d'éviter les doubles-sens de 
+certains éléments XML portant le même nom 
+mais ayant des significations différentes.  
+□permettent de différencier des éléments et des 
+attributs provenant de vocabulaires différents 
+avec des significations différentes et pouvant 
+être amenés à partager le même nom.
+30
+
+=== PAGE PDF 31 ===
+Amel Zayani
+Namespace (2/2) 
+□sont fréquemment utilisés en XML : 
+▪ soit pour faire référence à un langage défini par le 
+développeur pour des besoins métiers 
+▪soit pour faire référence à une spécification (ou 
+langage) faisant partie de la nébuleuse XML comme 
+c'est le cas, par exemple, avec XSD.
+31
+
+=== PAGE PDF 32 ===
+Amel Zayani
+□ Tous des recommandations W3C 
+□ XHTML, HTML exprimé en XML, nouveau langage du Web 
+□ SVG, Scalar Vector Graphic, langage des graphiques du Web. 
+Mode vectoriel. 
+□ SMIL, Synchronized Multimedia Integration Language, permet 
+d'intégrer un ensemble d'objets multimédia dans une 
+présentation multimédia synchronisée. 
+□ MathML, langage pour décrire des formules (notations) 
+mathématiques avec leur structure et leur contenu. Permettre à 
+des textes mathématiques d'êtres échangés et traités dans le  
+Web. 
+□ VoiceXML, pour les interactions vocales. 
+□ etc.
+Namespace : Exemples
+32
+
+=== PAGE PDF 33 ===
+Amel Zayani
+Namespace : syntaxe
+□Syntaxe d'une référence à un espace de noms 
+   <element xmlns:nom_espacenoms="URI 
+décrivant l'espace de noms">  
+□Syntaxe pour référencer un élément ou un 
+attribut appartenant à un espace de nom 
+particulier la syntaxe est la suivante : 
+<nom_espacenom:nom_element 
+nom_espacenom:nom_attribut="val_attribut"> 
+... 
+</nomespacenom:nom_element> 
+33
+
+=== PAGE PDF 34 ===
+Amel Zayani
+Exemple
+□Le préfixe permet de retrouver le langage 
+<!-- définition des espaces de noms --> 
+<tag  
+ xmlns:mic="http://www.michelin.com/2001/Guide", 
+ xmlns:pj="http://www.pagejaune.com/2001/Annuaire"> 
+<!-- utilisation des espaces de noms --> 
+ <mic:Adresse><ville>Villeurbanne</ville><zip>69100</
+zip></mic:Adresse> 
+ <pj:Adresse>Villeurbanne 69 Rhône</pj:Adresse>
+34
+
+=== PAGE PDF 35 ===
+Amel Zayani
+Comparaison DTD/Schemas
+35
+
+
+=== PAGE PDF 36 ===
+Amel Zayani
+□Déclaration dans le document XML: 
+▪<ROOT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:noNamespaceSchemaLocation=" chemin.xsd"> 
+□XSD  
+▪En-tête 
+<xs:schema xmlns:xs="http://www.w3.org/2001/
+XMLSchema"> 
+▪Définition d’éléments 
+▪Définition d’attributs 
+□ Traduire des DTDs vers XSD
+Principes de XSD
+36
+
+=== PAGE PDF 37 ===
+Amel Zayani
+Définition d’éléments (1/2) 
+37
+DTD XML Schema
+<!ELEMENT ROOT 
+( A, B ) > 
+<xs:element name="ROOT"> 
+        <xs:complexType content="elementOnly"> 
+           <xs:sequence> 
+                <xs:element name="A"> 
+                <xs:element name="B"> 
+           <xs:sequence> 
+        </xs:complexType> 
+</xs:element>
+<!ELEMENT ROOT 
+(A | B) > 
+<xs:element name="ROOT"> 
+      <xs:complexType content="elementOnly"> 
+           <xs:choice> 
+                <xs:element name="A">  
+                <xs:element name="B"> 
+           </xs:choice> 
+       </xs:complexType> 
+</xs:element>
+
+=== PAGE PDF 38 ===
+Amel Zayani
+Définition d’éléments (2/2)
+38
+DTD XML Schema
+<!ELEMENT ROOT 
+(A | (B , C)) > 
+<xs:element name="ROOT"> 
+      <xs:complexType> 
+          <xs:choice> 
+              <xs:element name="A"> 
+                   <xs:sequence> 
+                       <xs:element name="B"> 
+                       <xs:element name="C"> 
+                  </xs:sequence> 
+           </xs:choice> 
+       </xs:complexType> 
+</xs:element>
+<!ELEMENT ROOT 
+(A ? ,B + ,C * ) > 
+<xs:element name="ROOT"> 
+      <xs:complexType> 
+          <xs:element name="A" minOccurs ="0"> 
+          <xs:element name="B" maxOccurs ="unbounded"> 
+          <xs:element name="C" minOccurs="0 maxOccurs="unbounded "> 
+      </xs:complexType> 
+</xs:element>
+
+=== PAGE PDF 39 ===
+Amel Zayani
+Définition d’attributs
+39
+DTD XML Schema
+<! ATTLIST ROOT 
+a CDATA #REQUIRED 
+> 
+<xs:element name="ROOT"> 
+      <xs:complexType> 
+           <xs:attribute name ="a" type="xs:string "  
+                                  use="required”/> 
+     </xs:complexType> 
+</xs:element>
+<!ATTLIST ROOT 
+a CDATA #IMPLIED > 
+<xs:element name="ROOT"> 
+      <xs:complexType> 
+         <xs:attribute name="a" type="xs:string"   
+                              use="optional"/> 
+      </xs:complexType> 
+</xs:element>
+
+=== PAGE PDF 40 ===
+Amel Zayani
+Définition d’attributs
+40
+DTD XML Schema
+<!ATTLIST ROOT 
+a (x|y|z) #REQUIRED> 
+<xs:element name="ROOT"> 
+     <xs:complexType> 
+          <xs:attribute name="a"> 
+              <xs:simpleType base="xs:string"> 
+                     <xs:enumeration value="x"/> 
+                     <xs:enumeration value="y"/> 
+                     <xs:enumeration value="z"/> 
+              </xs:simpleType> 
+           </xs:attribute> 
+     </xs:complexType> 
+</xs:element>
+<!ATTLIST ROOT 
+a CDATA #FIXED " x "> 
+<xs:element name="ROOT"> 
+    <xs:complexType> 
+       <xs:attribute name="a" type="xs:string“  use=" fixed "  
+                              value=" x"/> 
+     </xs:complexType> 
+</xs:element> 
+
+=== PAGE PDF 41 ===
+Amel Zayani
+Définition d’attributs : type
+41
+
+
+=== PAGE PDF 42 ===
+Amel Zayani
+□ Type réservé aux éléments ne possédant pas de sous élément ou 
+attribut 
+□ string représente une chaîne de caractères ("ok" ou "_ ?") 
+□ boolean représente une valeur booléenne (true ou false) 
+□ decimal représente un nombre décimal (-4 ou 2,2) 
+□ float représente un nombre à virgule flottante (-232 ou 17) 
+□ double représente un nombre réel double (1,123 ou 3) 
+□ date représente une date [aaaa-mm-jj] (2003-12-25) 
+□ duration représente une durée 
+□ dateTime représente une valeur date/heure 
+□ time représente une valeur horaire [format hh:mm:ss.sss] 
+□ […]
+Le type simple
+42
+
+=== PAGE PDF 43 ===
+Amel Zayani
+<xs:list> et <xs:union> 
+43
+
+
+=== PAGE PDF 44 ===
+Amel Zayani
+□ Facette = aspect définissant un espace de valeur 
+□ Exemple : le type passwd est composé de 4 à 6 
+caractères grâce aux 2 facettes 
+ <xs:simpleType name="passwd"> 
+  <xs:restriction base="xs:string"> 
+   <xs:minLength value="4"/> 
+   <xs:maxLength value="6"/> 
+  </xs:restriction> 
+ </xs:simpleType> 
+□ Exemple : Entier compris entre 10 et 20 
+ <xs:restriction base="xs:nonNegativeInteger"> 
+  <xs:minInclusive value="10"/> 
+  <xs:maxExclusive value="20"/> 
+ </xs:restriction>
+Types simples dérivés par restriction
+44
+
+=== PAGE PDF 45 ===
+Amel Zayani
+Types simples dérivés par restriction
+45
+
+
+=== PAGE PDF 46 ===
+Amel Zayani
+□ <xs:complexType> suivi un des trois compositeurs : 
+ <xs:sequence> | <xs:choice > |<xs:all> 
+<xs:element name="adress"> 
+ <xs:complexType> 
+  <xs:sequence> 
+   <xs:element name= "ville" type="xs:string"/> 
+   <xs:element name= “pays" type="xs:string"/> 
+  </xs:sequence> 
+ </xs:complexType> 
+</xs:element> 
+□ Exemple d’instanciation  
+  <adress> 
+   <ville>Sfax</street> 
+   <pays>Tunisie</pays> 
+  </adress>
+Type complexe : <xs:sequence>
+46
+L’opérateur , en DTD
+
+=== PAGE PDF 47 ===
+Amel Zayani
+□ <xs:complexType> suivi un des trois compositeurs : 
+ <xs:sequence> | <xs:choice > |<xs:all> 
+<xs:element name="adress"> 
+ <xs:complexType> 
+  <xs:choice> 
+   <xs:element name= "ville" type="xs:string"/> 
+   <xs:element name= “pays" type="xs:string"/> 
+  </xs:choice> 
+ </xs:complexType> 
+</xs:element> 
+□ Exemple d’instanciation 
+   
+Type complexe : <xs:choice>
+47
+<adress> 
+ <ville>Sfax</street> 
+</adress>
+<adress> 
+ <pays>Tunisie</pays> 
+</adress>OU
+L’opérateur | en DTD
+
+=== PAGE PDF 48 ===
+Amel Zayani
+□ <xs:complexType> suivi un des trois compositeurs : 
+ <xs:sequence> | <xs:choice > |<xs:all> 
+<xs:element name="adress"> 
+ <xs:complexType> 
+  <xs:all> 
+   <xs:element name= "ville" type="xs:string"/> 
+   <xs:element name= “pays" type="xs:string"/> 
+  </xs:all> 
+ </xs:complexType> 
+</xs:element> 
+□ Exemple d’instanciation  
+   
+Type complexe : <xs:all>
+48
+<adress> 
+ <ville>Sfax</street> 
+ <pays>Tunisie</pays> 
+ </adress>
+OU
+<adress> 
+  <pays>Tunisie</pays> 
+ <ville>Sfax</street> 
+ </adress>
+Pas d’équivalent en DTD
+
+=== PAGE PDF 49 ===
+Amel Zayani
+L’attribut
+49
+
+
+=== PAGE PDF 50 ===
+50
+XPATH 
+
+=== PAGE PDF 51 ===
+Amel Zayani
+□ Est une recommandation W3C (v1.0 le 16 nov '99) 
+□ est un langage non-XML utilisé pour identifier des parties 
+de documents XML. 
+□ est un langage de requête relativement simple 
+□ permet d'extraire tout ou une partie d'un document XML à 
+l'aide d'une bibliothèque de fonctions prédéfinies. 
+□ est un élément majeur de la norme XSLT 
+□ Sa syntaxe est relativement semblable à la manière de 
+naviguer dans un système de fichiers Unix.
+XPATH
+51
+
+=== PAGE PDF 52 ===
+Amel Zayani
+□ Il faut comprendre le mécanisme de localisation défini dans 
+la recommandation. 
+□ XPATH utilise la notion d'axe qui exprime la relation par 
+rapport au nœud contextuel courant. 
+▪L'axe self : représente le noeud contextuel (noeud courant) 
+▪L'axe child : regroupe les enfants du noeud contextuel 
+▪L'axe parent : exprime le parent du noeud courant 
+▪L'axe attribut : regroupe les attributs du noeud courant 
+▪L'axe ancestor : regroupe tous les noeuds ancêtres du noeud 
+courant (parents, grandsparents, arrière grands-parents, jusqu'au 
+noeud racine) 
+▪L'axe descendant : regroupe tous les descendants du noeud 
+courant
+Construction d'une requête
+52
+
+=== PAGE PDF 53 ===
+Amel Zayani
+Axe Spécifier
+53
+Exemple
+
+=== PAGE PDF 54 ===
+Amel Zayani
+□ Une fois donné un axe, le type permet de restreindre l'ensemble des 
+nœuds sélectionnés à un des nœuds d'une certaine forme.  
+□ *  tous les éléments ou tous les attributs suivant l'axe utilisé 
+□ name  les nœuds de nom name (éléments ou attributs suivant l'axe 
+utilisé) 
+□ node() tous les nœuds 
+□ text() tous les nœuds textuels 
+□ comment() tous les commentaires 
+□ processing-instruction() toutes les instructions de traitement 
+□ ns:*  tous les éléments ou tous les attributs (suivant l'axe) dans l'espace 
+de noms associé au préfixe ns 
+➔ se présentent comme des pseudo fonctions sans paramètre.
+Types
+54
+
+=== PAGE PDF 55 ===
+Amel Zayani
+□ La syntaxe XPATH admet plusieurs raccourcis. Parmi ceux-
+ci, on retrouve: 
+▪self::node() peut être remplacé par . (Le noeud courant) 
+▪parent::node() peut être remplacé par .. (Le père du noeud courant) 
+▪child::nom-enfant peut être remplacé par nom-enfant 
+▪attribute::nom-attribut peut être remplacé par @nom-attribut 
+▪/descendant-or-self:node() peut être remplacé par // (Tout sous-
+chemin)
+Notation XPATH abrégée
+55
+
+=== PAGE PDF 56 ===
+Amel Zayani
+<bibliographie> 
+ <livre langue ="fr" ISBN="ISBN_9782212090819" titre="Construire une application XML" date="1999"> 
+  <auteur> 
+   <nom>BERNADACE</nom> 
+   <prenom>Jean-christophe</prenom> 
+  </auteur> 
+  <auteur> 
+   <nom> KNAB</nom> 
+   <prenom>François</prenom> 
+  </auteur> 
+  <editeur> 
+   <nom_editeur> Eyrolles</nom_editeur> 
+   <lieu>Paris </lieu> 
+  </editeur> 
+ </livre> 
+ <livre langue ="fr" ISBN="ISBN_9782212090529" titre="XML, langage et application" date="1998"> 
+  <auteur> 
+   <nom>MICHARD</nom> 
+   <prenom>Alain</prenom> 
+  </auteur>
+56
+Exemple de document XML (1/2)
+
+=== PAGE PDF 57 ===
+Amel Zayani
+  
+  <editeur> 
+   <nom_editeur> Eyrolles</nom_editeur> 
+   <lieu>Paris </lieu> 
+  </editeur> 
+ </livre> 
+ <livre langue ="fr" ISBN="ISBN_9782840825685" titre="XML en action" date="1999" 
+sujet="application"> 
+  <auteur> 
+   <nom>PARDI</nom> 
+   <prenom>William</prenom> 
+  </auteur> 
+  <editeur> 
+   <nom_editeur> Microsoft Press</nom_editeur> 
+   <lieu>Paris </lieu> 
+  </editeur> 
+  <traducteur nom_traducteur ="James GUERIN"/>   
+ </livre>  
+</bibliographie>
+57
+Exemple de document XML (2/2)
+
+=== PAGE PDF 58 ===
+Amel Zayani
+□ Retourner tous les éléments livre 
+▪child::node()/descendant::livre    OU 
+▪descendant::livre   OU  //livre 
+□ Retourner tous les éléments auteur 
+▪child::node()/descendant::livre/child::auteur   OU 
+▪//descendant::auteur  OU    //auteur 
+□ Retourner tous les éléments nom et prenom 
+▪child::node()/descendant::livre/child::auteur/*  OU 
+▪descendant::auteur/*    OU  //auteur/* 
+□ Retourner que les éléments nom 
+▪child::node()/descendant::livre/child::auteur//nom 
+▪//nom
+Exemple de requête (1/2)
+58
+
+=== PAGE PDF 59 ===
+Amel Zayani
+□ Retourner les textes des éléments nom et prenom  
+▪child::node()/descendant::livre/child::auteur/*/text() 
+▪//auteur/*/text() 
+□ Retourner que le texte des éléments nom 
+▪child::node()/descendant::livre/child::auteur/nom/text() 
+▪//nom/text() 
+□ Retourner les livres ayant l’attribut sujet 
+▪//livre[attribute::sujet] OU //livre[@sujet] 
+□ Retourner les livres ayant l’attribut date avec la valeur 1998 
+▪//livre[@date='1998']
+59
+Exemple de requête (2/2)
+
+=== PAGE PDF 60 ===
+Amel Zayani
+<AAA> 
+ <BBB> 
+  <CCC/> 
+  <ZZZ/> 
+ </BBB> 
+ <XXX> 
+  <DDD> 
+   <EEE/> 
+   <FFF> 
+      <KKK/> 
+    <GGG> 
+         
+<JJJ> 
+      <QQQ/> 
+         </JJJ> 
+         <JJJ/> 
+    </GGG> 
+    <HHH/> 
+   </FFF> 
+  </DDD> 
+ </XXX> 
+ <CCC> 
+  <DDD/> 
+ </CCC> </AAA> 
+Autre exemple
+60
+//GGG/self::*
+//GGG/preceding::*
+//GGG/following::*
+//GGG/descendant::*
+//GGG/ancestor::*
+//GGG/parent::*
+following-sibling::* <HHH/>
+preceding-sibling::*<KKK/>
+
+=== PAGE PDF 61 ===
+Amel Zayani
+□Dans XPATH, on utilise généralement les 
+expressions dans les conditions déterminées 
+par les prédicats. Différents types d'expressions 
+sont disponibles: 
+▪ Booléennes : and, or; 
+▪ D'égalité : =, != (différent de); 
+▪ Logiques : <, <=, >, >=; 
+▪Numériques : +, -, *, div (division), mod (modulo).
+Les expressions
+61
+
+=== PAGE PDF 62 ===
+Amel Zayani
+□Fonctions sur un ensemble de nœuds 
+□Fonctions sur les chaînes de caractères
+Les fonctions
+62
+
+=== PAGE PDF 63 ===
+Amel Zayani
+ <AAA>  
+          <CCC>  
+               <BBB/>  
+               <BBB/>  
+               <BBB/>  
+          </CCC>  
+  <CCC/> 
+  <SSSS/> 
+          <DDD>  
+               <BBB/>  
+               <BBB/> 
+  <EEEE/>   
+          </DDD>  
+  <BCE/>  
+          <EEE name = " eee"/>  
+               <CCC/>  
+               <DDD/>  
+          </EEE>  
+     </AAA> 
+Quelques exemples
+63
+//*[count(BBB)=2] : Sélectionne les 
+éléments ayant deux enfants BBB 
+//*[name()='BBB'] : Sélectionne tous les éléments 
+qui ont le nom BBB, équivalent à //BBB
+//BBB[not(@*)] :  Sélectionne tous les 
+éléments BBB qui n'ont pas d'attribut
+/CCC/BBB[last()] : Sélectionne le dernier 
+élément BBB, fils de l'élément racine CCC
+//CCC[position() = 2 ] Sélectionne l’élément 
+CCC qui ce trouve à la position 2
+
+=== PAGE PDF 64 ===
+Amel Zayani
+ <AAA>  
+          <CCC>  
+               <BBB/>  
+               <BBB/>  
+               <BBB/>  
+          </CCC>  
+  <SSSS/> 
+          <DDD>  
+               <BBB/>  
+               <BBB/> 
+  <EEEE/>   
+          </DDD>  
+          <BCE/> 
+  <EEE name = " eee"/> >  
+               <CCC/>  
+               <DDD/>  
+          </EEE>  
+     </AAA> 
+Quelques exemples
+64
+//*[starts-with(name(),'B')] Sélectionne les 
+éléments qui commence par B 
+//*[contains(name(),'C')] Sélectionne 
+les éléments qui contiennent la lettre 
+C
+//*[string-length(name()) = 3] : Sélectionne 
+tous les éléments qui ont un nom dont le 
+nombre de caractères = à trois
+
+=== PAGE PDF 65 ===
+Amel Zayani
+□ //livre[position()=last()] 
+□ //livre[not(@sujet)]
+65
+Exemple de requêtes
+
+=== PAGE PDF 66 ===
+Amel Zayani
+□Fonctions sur un ensemble de noeuds: 
+▪last() : renvoie la position du dernier élément du noeud contexte; 
+▪position() : renvoie la position du noeud contexte; 
+▪count(ensemble de noeuds) : renvoie le nombre de noeuds 
+contenus dans l'ensemble de noeuds. 
+□Fonctions sur les chaînes de caractères: 
+▪string(objet) : renvoie une string de l'objet converti; 
+▪concat(string, string, string*) : renvoie une string résultant de 
+la concaténation d'un ensemble de strings; 
+▪start-withs(string, string) : renvoie true si la première string 
+passée en argument commence par la deuxième string et renvoie 
+false dans les autres cas;
+Les fonctions
+66
+
+=== PAGE PDF 67 ===
+Amel Zayani
+□Fonctions sur les chaînes de caractères: 
+▪contains(string, string) : renvoie true si la première string 
+passée en argument contient la deuxième; 
+▪substring-before(string, string) : renvoie une string 
+correspondant à la chaîne de caractères de la première string 
+passée en argument située avant l'occurrence de la deuxième string 
+dans la première string; 
+▪substring-after(string, string) : idem que précédemment sauf que la 
+fonction renvoie la string située après l'occurrence de la 
+deuxième string dans la première;
+Les fonctions
+67
+
+=== PAGE PDF 68 ===
+Amel Zayani
+□Fonctions sur les chaînes de caractères: 
+▪substring(string, start, length) : renvoie une sous-chaîne de 
+caractères à partir de la chaîne de caractères passée en 
+argument. Cette sous-chaîne démarre au caractère situé en 
+position "start" de la chaîne passée en paramètre et a une 
+longueur "length"; 
+▪string-length(string) : renvoie la longueur de la chaîne de 
+caractères.
+Les fonctions
+68
+
+=== PAGE PDF 69 ===
+69
+Feuille de style 
+
+=== PAGE PDF 70 ===
+Amel Zayani
+Introduction
+□Mettre en forme et afficher un document XML 
+dans une page Web. 
+□Étudier la première technique de base pour la 
+mise en forme de documents XML : CSS 
+□Lier un document XML et des éléments XML à 
+une feuille de styles CSS. 
+□Etudier la technique XSLT
+70
+
+=== PAGE PDF 71 ===
+Amel Zayani
+CSS
+□Le code est plus accessible à une plus large variété de dispositifs. 
+□Il est plus facile d'effecteur des changements à l'échelle d'un site 
+car un fichier CSS contient le style au lieu de toutes les pages. 
+□On obtient des fichiers plus légers, chargés plus rapidement, 
+et moins de code dans la page. 
+□Il y a moins de code dans la page, ce qui induit la facilité de 
+codage. 
+□Les feuiles de style permettent au utilisateurs de personnaliser 
+leur expérience selon leur besoins via un sélecteur de style. 
+□On a plus de contrôle sur le code, ce qui permet de délivrer le 
+code dans l'ordre préféré des lecteurs d'écrans.
+71
+
+=== PAGE PDF 72 ===
+Amel Zayani
+CSS
+□Il y a moins de code dans la page, ce qui 
+induit la facilité de codage. 
+□Les feuilles de style permettent au utilisateurs 
+de personnaliser leur expérience selon leur 
+besoins via un sélecteur de style. 
+□On a plus de contrôle sur le code, ce qui 
+permet de délivrer le code dans l'ordre préféré 
+des lecteurs d'écrans.
+72
+
+=== PAGE PDF 73 ===
+Amel Zayani 73

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Une calculatrice SOAP et REST, avec présentation animée et narration française."><title>Calcéo — calculez, comprenez, écoutez.</title><link rel="stylesheet" href="assets/app.css"></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html">calcéo<span>/</span></a><span class="course">ARCHITECTURE SOA & SERVICES WEB</span><nav><a class="presentation-link" href="presentation.html"><span aria-hidden="true">▷</span> Le projet en voix</a></nav></header>
+<main class="shell">
+  <section class="intro"><div><p class="eyebrow"><span></span> LA MÊME LOGIQUE, DEUX PARCOURS</p><h1>Calculez. Comprenez. <em>Écoutez.</em></h1><p class="lead">Quatre opérations. Un service Python. À vous de choisir le chemin.</p></div><div class="intro-mark" aria-hidden="true">+<span>÷</span></div></section>
+  <div class="workspace">
+    <section class="calculator" aria-labelledby="calculatorTitle">
+      <div class="section-heading"><h2 id="calculatorTitle">Votre calcul</h2><span class="section-number">01</span></div>
+      <form id="calculatorForm">
+        <div class="number-fields"><label for="numberA">Premier nombre<input id="numberA" name="a" inputmode="decimal" type="text" value="8" autocomplete="off" required maxlength="28" aria-describedby="numberHint"></label><span class="between" id="between" aria-hidden="true">×</span><label for="numberB">Second nombre<input id="numberB" name="b" inputmode="decimal" type="text" value="7" autocomplete="off" required maxlength="28" aria-describedby="numberHint"></label></div>
+        <fieldset class="operation-field"><legend>Opération</legend><div class="operation-buttons"><label><input type="radio" name="operation" value="add"><span><b>+</b>Addition</span></label><label><input type="radio" name="operation" value="subtract"><span><b>−</b>Soustraction</span></label><label><input type="radio" name="operation" value="multiply" checked><span><b>×</b>Multiplication</span></label><label><input type="radio" name="operation" value="divide"><span><b>÷</b>Division</span></label></div></fieldset>
+        <p class="input-hint" id="numberHint">La virgule et le point sont acceptés. Jusqu’à 12 décimales ; valeur absolue ≤ 10¹².</p>
+        <div class="route-and-submit"><fieldset class="route-field"><legend>Parcours du calcul</legend><div class="route-buttons"><label><input type="radio" name="route" value="soap" checked><span>SOAP <small>via Java</small></span></label><label><input type="radio" name="route" value="rest"><span>REST <small>direct</small></span></label></div></fieldset><button class="calculate-button" id="calculateButton" type="submit">Calculer <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div class="result" id="resultPanel"><div class="result-top"><span>RÉSULTAT</span><span id="resultRoute">Prêt pour votre calcul</span></div><output id="result" aria-live="polite">—</output><p id="resultExpression">Le résultat apparaîtra ici.</p><div class="result-bottom"><span id="resultNote">Le calcul est exécuté par le service.</span><button type="button" class="speak-result" id="speakResult" disabled><span aria-hidden="true">◖))</span> Lire le résultat</button></div></div>
+    </section>
+    <aside class="side-panel">
+      <section class="journey" aria-labelledby="journeyTitle"><div class="section-heading"><h2 id="journeyTitle">Le trajet du calcul</h2><span class="section-number">02</span></div><p class="journey-description" id="journeyDescription">SOAP décrit l’appel en XML. Java le transmet à Python en JSON.</p><ol class="journey-steps" id="journeySteps"><li><span class="step-dot">1</span><div><b>Votre navigateur</b><small>Les nombres et l’opération</small></div><span class="step-tag">Client</span></li><li id="soapStep"><span class="step-dot">2</span><div><b>Service SOAP Java</b><small>Contrat WSDL · message XML</small></div><span class="step-tag">SOAP</span></li><li><span class="step-dot" id="pythonNumber">3</span><div><b>Service REST Python</b><small>Validation · calcul décimal</small></div><span class="step-tag">REST</span></li></ol><a href="presentation.html" class="tour-link">Voir l’architecture avec la voix <span aria-hidden="true">↗</span></a></section>
+      <section class="voice-card" aria-labelledby="voiceTitle"><div class="voice-heading"><div class="voice-icon" aria-hidden="true">▂ ▅ ▃ ▇ ▄</div><div><h2 id="voiceTitle">La voix de Calcéo</h2><p>Une narration en français, à votre rythme.</p></div></div><label class="voice-label">Voix française<select data-voice aria-label="Voix française"></select></label><div class="voice-rate"><label for="voiceRate">Vitesse</label><input id="voiceRate" data-rate type="range" min="0.8" max="1.2" step="0.05" value="1"><span data-rate-label>1,00 ×</span></div><p data-voice-status class="voice-status"></p><div class="voice-buttons"><button type="button" id="explain">Expliquer le parcours</button><button type="button" id="stopVoice" aria-label="Arrêter la voix">■</button></div></section>
+      <div class="services"><span id="restStatus" data-state="checking">● REST</span><span id="soapStatus" data-state="checking">● SOAP</span><button id="refresh" type="button" aria-label="Vérifier la disponibilité des services">↻</button></div>
+    </aside>
+  </div>
+  <section class="history-section"><div class="section-heading"><h2>Les derniers calculs</h2><span class="session-label">Cette session uniquement</span></div><p id="historyEmpty" class="empty-history">Vos résultats resteront ici le temps de cette visite.</p><ol id="history" class="history"></ol></section>
+  <details class="exchanges"><summary>Observer les messages échangés <span>XML / JSON</span></summary><div class="exchange-columns"><div><h3>Requête</h3><pre id="requestMessage">Aucun appel effectué.</pre></div><div><h3>Réponse</h3><pre id="responseMessage">Aucune réponse reçue.</pre></div></div></details>
+</main>
+<footer><span>Calcéo / Projet SOA</span><span>Java · Jakarta XML Web Services · Python · FastAPI</span><a href="assets/conception.svg" download>Schéma de conception ↗</a></footer>
+<script src="assets/speech.js"></script><script src="assets/app.js"></script>
+</body></html>

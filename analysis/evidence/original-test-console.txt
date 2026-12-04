@@ -1,0 +1,54 @@
+
+════════════════════════════════════════════════════════════
+  TEST SOAP — predictPrice() — XML brut  [reproduction audit]
+════════════════════════════════════════════════════════════
+  [i] Enveloppe SOAP/XML envoyée :
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:tns="http://ws.houseiq.com/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <tns:houseFeatures>
+      <overallQual>5</overallQual>
+      <grLivArea>1500</grLivArea>
+      <totalBsmtSF>800</totalBsmtSF>
+      <yearBuilt>2000</yearBuilt>
+      <yrSold>2010</yrSold>
+      <garageCars>2</garageCars>
+      <fullBath>2</fullBath>
+      <halfBath>0</halfBath>
+      <bsmtFullBath>0</bsmtFullBath>
+      <bsmtHalfBath>0</bsmtHalfBath>
+      <totRmsAbvGrd>7</totRmsAbvGrd>
+      <fireplaces>1</fireplaces>
+      <lotArea>8500</lotArea>
+      <garageArea>480</garageArea>
+      <openPorchSF>40</openPorchSF>
+      <woodDeckSF>0</woodDeckSF>
+      <neighborhood>NAmes</neighborhood>
+      <msZoning>RL</msZoning>
+      <houseStyle>1Story</houseStyle>
+      <exterQual>TA</exterQual>
+      <kitchenQual>TA</kitchenQual>
+      <bsmtQual>TA</bsmtQual>
+      <foundation>PConc</foundation>
+      <centralAir>Y</centralAir>
+      <saleType>WD</saleType>
+      <saleCondition>Normal</saleCondition>
+    </tns:houseFeatures>
+  </soapenv:Body>
+</soapenv:Envelope>
+  [✓] HTTP 500 — Réponse SOAP reçue
+
+  RÉPONSE SOAP/XML :
+<?xml version="1.0" ?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <S:Fault xmlns:ns4="http://www.w3.org/2003/05/soap-envelope">
+      <faultcode>S:Client</faultcode>
+      <faultstring>Méthode de répartition introuvable pour {http://ws.houseiq.com/}houseFeatures</faultstring>
+    </S:Fault>
+  </S:Body>
+</S:Envelope>
+
